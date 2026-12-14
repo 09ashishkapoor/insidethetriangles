@@ -20,7 +20,7 @@ In joy and sorrow, night and day,
 You guide my heart along its way.
 
 No temple walls can hold Your light
-You shine in darkness and in bright.
+You shine in darkness and in light.
 Mother of all, to You I pray:
 Only Oneness no other play.
 

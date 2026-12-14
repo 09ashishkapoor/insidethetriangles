@@ -1,15 +1,15 @@
 ---
-title: Ode to Adya Maa from a Ganda bacha (wayward child)
+title: Ode to Adya Ma from a Ganda Bacha (Wayward Child)
 slug: ode-to-adya-maa-from-a-ganda-bacha-wayward-child
 date: 2025-03-25T22:42:14.000Z
 form: poem
 deity: [kali, adya]
 excerpt: Kali Ma Kali Ma Kali Ma ami tomar andha bhakta tumi amar shonu Ma. But it was always you Adya Ma, I realize that now.
 image: ./cover.jpg
-imageAlt: Ode to Adya Maa from a Ganda bacha (wayward child)
+imageAlt: Ode to Adya Ma from a Ganda Bacha (Wayward Child)
 ---
 
-Kali Ma Kali Ma Kali Ma ami tomar andha bhakta tumi Omar shonu Ma.
+Kali Ma Kali Ma Kali Ma ami tomar andha bhakta tumi amar shonu Ma.
 People see you as UGRA, but you are the most beautiful, Shyama and Soumya.
 Kali Ma Kali Ma Kali Ma ami tomar andha bhakta tumi amar shonu Ma.
 
@@ -27,10 +27,10 @@ Kali Ma Kali Ma Kali Ma I am your Ganda bacha you are my Ma Krishna.
 I looked for ways to call you, found and tried the eccentric and exotic. From kreem to vicche and gayatris to Kunjika’s. But you finally gave me the KISS and everything became clear.
 Kali Ma Kali Ma Kali Ma I am your illiterate bhakta and you are my guru Ma.
 
-I offered you my tears, heartache and thoughts as offering along with all the usual neivedyas. You took it all as the photo and as the squirrels, the birds and the lone racoon that comes at night.
+I offered you my tears, heartache and thoughts as offering along with all the usual neivedyas. You took it all as the photo and as the squirrels, the birds and the lone raccoon that comes at night.
 Kali Ma Kali Ma Kali Ma I am your simple bhakta and you are para prakriti amma.
 
-I know in my heart that I prayed to you in the form that left, hence the tongue and brain remember and recite the Stotram the fastest. Now you are back in the Skanda shetra with New stavas, dhyanas and Vidhi’s. Blood, sweat, tears and time are all your amma.
+I know in my heart that I prayed to you in the form that left, hence the tongue and brain remember and recite the Stotram the fastest. Now you are back in the Skanda shetra with New stavas, dhyanas and Vidhis. Blood, sweat, tears and time are all your amma.
 
 Kali Ma Kali Ma Kali Ma thank you for guiding Guru Praveen to light the beacon of the lighthouse so our wayward souls can come ashore in your new shetra.
 Kali Ma Kali Ma Kali Ma You are my Shyama Ma, and I am your Ganda bacha.

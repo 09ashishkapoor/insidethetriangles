@@ -20,7 +20,7 @@ procedural collapse where all rules fail.
 He stands at Kashi’s gate, holding keys to moksha,
 burning karma faster than time can measure.
 
-His vahana; a dog, loyal and simple
+His vahana: a dog, loyal and simple
 feed it and you feed Bhairava;
 in every stray’s eyes his yantra glimmers.
 
@@ -31,4 +31,4 @@ when he chooses you, mountains move to you.
 
 Jai Bhairava Baba
 
-Om shri Gurubhyo Namah
+Om Shri Gurubhyo Namah

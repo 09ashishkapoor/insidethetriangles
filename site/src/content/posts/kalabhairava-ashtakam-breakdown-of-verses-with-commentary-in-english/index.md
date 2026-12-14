@@ -17,9 +17,9 @@ Prayer from your eternal dasa, sevak and putra Ashish.
 
 **Jai Ma Adya Mahakali, Jai Ma Krishna, Jai Kalabhairava**
 
-Kalabhairava Ashtakam, attributed to the great philosopher-saint Adi Shankaracharya ji, is a masterpiece of devotional poetry. It is not merely a hymn of praise but a profound meditation on the nature of reality, time, death, and liberation, all seen through the form of Kalabhairava baba, the outwardly terrifying but soft guru tatva of Lord Shiva. Kalabhairava baba is the great filter of the sacred city of Kashi (Varanasi) a metaphysical and a physical location millions flock to every year to wash away sins at the banks of Holy Ganges.
+Kalabhairava Ashtakam, attributed to the great philosopher-saint Adi Shankaracharya ji, is a masterpiece of devotional poetry. It is not merely a hymn of praise but a profound meditation on the nature of reality, time, death, and liberation, all seen through the form of Kalabhairava baba, the outwardly terrifying but soft guru tatva of Lord Shiva. Kalabhairava baba is the great filter of the sacred city of Kashi (Varanasi), a metaphysical and physical location millions flock to every year to wash away sins at the banks of the holy Ganges.
 
-Let's go through each verse, i will provide the translation and a detailed commentary on its intricacies.
+Let's go through each verse; I will provide the translation and a detailed commentary on its intricacies.
 
 ## Introduction to Kalabhairava baba
 
@@ -37,7 +37,7 @@ He guides us to rise above fear, ego, ignorance, and negativity. See the world a
 
 He is the supreme guardian (firewall) of the sacred state of Kashi (Ma Kali).
 
-He is not a mere kshetrapala but rather a filter you have to go through to attain oneness with MA Kali (Kashi, read her 1000 names). Which implies intracies of shakti vidya of any kind are lost unless Kalabhairava baba finds you true and lets you in.
+He is not a mere kshetrapala but rather a filter you have to go through to attain oneness with MA Kali (Kashi, read her 1000 names). Which implies intricacies of shakti vidya of any kind are lost unless Kalabhairava baba finds you true and lets you in.
 
 He grants detachment and vairagya.
 
@@ -51,9 +51,9 @@ The refrain (style of repetition in poetry) in each of the first eight verses is
 
 This refrain anchors the entire prayer to his specific role as the overseer of Kashi, the state of liberation.
 
-Thats why oneness with baba is moksha while still living in the mortal shell.
+That's why oneness with baba is moksha while still living in the mortal shell.
 
-**Jai Kalabhairav baba**
+**Jai Kalabhairava baba**
 
 ## Verse 1
 
@@ -74,7 +74,7 @@ Who is praised by Narada and multitudes of other great Yogis, and who is 'Digamb
 
 **Commentary and Intricacies:** **The Paradox of Supremacy and Unconventionality:** The first line establishes his supreme authority. Even Deva-Raja Indra, the king of the celestial gods, serves at his feet. This immediately elevates Kalabhairava beyond the conventional divine hierarchy. He is transcendental and oversees all aspects of creation as a supreme authority beyond even the heavenly realms.
 
-**Symbolic Attire:** His attire is a web of deep symbols. The Vyaala-Yajnya-Suutram (snake as sacred thread) replaces the cotton thread worn by orthodox priests. By replacing it with a snake depicts his nature to be above and beyond all rules, the master of fear and death itself. The snake represents cyclical time, cosmic energy (Kundalini), and mastery over fear and death. By wearing it, He shows he is beyond ritualistic orthodoxy and is the master of life's potent, primal forces. The Indu-Shekharam (crescent moon) is a classic Shiva attribute, symbolizing mastery over the mind and the cycles of time (as the moon's phases mark time).
+**Symbolic Attire:** His attire is a web of deep symbols. The Vyaala-Yajnya-Suutram (snake as sacred thread) replaces the cotton thread worn by orthodox priests. Replacing it with a snake depicts his nature to be above and beyond all rules, the master of fear and death itself. The snake represents cyclical time, cosmic energy (Kundalini), and mastery over fear and death. By wearing it, He shows he is beyond ritualistic orthodoxy and is the master of life's potent, primal forces. The Indu-Shekharam (crescent moon) is a classic Shiva attribute, symbolizing mastery over the mind and the cycles of time (as the moon's phases mark time).
 
 **Terrifying Form, Compassionate Heart:** The poet immediately juxtaposes these fearsome images with Krpaakaram (ocean of mercy). This is the central theme: "His terrifying outer form is a shell for an infinitely compassionate core."
 
@@ -151,7 +151,7 @@ Who is dearly affectionate to his devotees, who is steadfast, and whose form is 
 
 Whose waist is adorned with a belt of tiny golden bells that make a melodious, enchanting sound.
 
-**Commentary and Intricacies:** **The Giver of Bhukti and Mukti:** This is a crucial intricacy. Kalabhairav baba understands that all beings need Bhukti (material fulfillment, joy, experiences) on their journey towards Mukti (spiritual liberation). He grants both. This makes him a complete and compassionate God who presides over the full spectrum of existence.
+**Commentary and Intricacies:** **The Giver of Bhukti and Mukti:** This is a crucial intricacy. Kalabhairava baba understands that all beings need Bhukti (material fulfillment, joy, experiences) on their journey towards Mukti (spiritual liberation). He grants both. This makes him a complete and compassionate God who presides over the full spectrum of existence.
 
 **Bhakta-Vatsalam (Affectionate to Devotees):** The hymn repeatedly reassures the worshipper. Despite the name "Bhairava" (The frightful), he is like a doting parent to all.
 
@@ -201,7 +201,7 @@ Who crushes the pride of Yama (the God of Death), and who grants liberation thro
 
 **Mrtyu-Darpa-Naashanam (Destroyer of the Pride of Death):** This is a step beyond being "Death of Death." It personifies Death as Yama and shows Kalabhairava baba's absolute superiority. Even the God of Death is humbled before him. This provides immense courage to the devotee, assuring them that by taking refuge in Kalabhairava, they transcend the power of death itself and no longer have to wait till the smashana to achieve liberation.
 
-**Karaala-Damssttra-Mokssannam (Liberation through Terrifying Fangs):** This is one of the most striking paradoxes. His terrifying fangs, an instrument of fear and destruction, are precisely what grant Moksha (liberation). It implies that true freedom is found not by running away from fear, suffering, and death, but by facing it directly like a veera (not fearful to lose a head of two). His very terror is a soteriological tool; it "bites off" the bonds of karma.
+**Karaala-Damssttra-Mokssannam (Liberation through Terrifying Fangs):** This is one of the most striking paradoxes. His terrifying fangs, an instrument of fear and destruction, are precisely what grant Moksha (liberation). It implies that true freedom is found not by running away from fear, suffering, and death, but by facing it directly like a veera (not fearful to lose a head or two). His very terror is a soteriological tool; it "bites off" the bonds of karma.
 
 ## Verse 7
 
@@ -282,7 +282,7 @@ To conclude this commentary, I want to acknowledge that a lot of these teachings
 
 *Om Shri Gurubhyo Namah. Jai Khyapa Parampara.*
 
-If you find mistakes in this article, please understand I am a seeker and not a Sanskrit scholar. I have tried my best to make this easy to understand for all who seek Ma Kali and Kalabhairav baba. I have surrendered the outcome to them. Rest they will take care. I will keep writing when adesh comes. You will find most of my long form content on this website, shortform content i post on instagram as posts and reels.
+If you find mistakes in this article, please understand I am a seeker and not a Sanskrit scholar. I have tried my best to make this easy to understand for all who seek Ma Kali and Kalabhairava baba. I have surrendered the outcome to them. Rest they will take care. I will keep writing when adesh comes. You will find most of my long form content on this website, short-form content I post on Instagram as posts and reels.
 
 If you got this far. Kudos you are meant to read this.
 

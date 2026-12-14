@@ -20,7 +20,7 @@ Thank you Ma Adya for permitting me to post this. You sent me here again with am
 
 The term **Tāṇḍava** refers to a vigorous, divine dance, associated with Lord Shiva in Nataraja form. It is a dance of cycles of creation, preservation, and dissolution. This stotram (hymn of praise) describes the awe-inspiring and fierce Tāṇḍava of Ma Kāli, the primordial Shakti (energy).
 
-Ma Kāli's form, as described in this hymn, is terrifying to the ego-mind lost in karma yoga and maya; but liberating for the soul (jivah, atman). Ma embodies untamed reality, raw power, time, and change. Her dance is the what powers all beings animate and inanimate in the infinite multiverse.
+Ma Kāli's form, as described in this hymn, is terrifying to the ego-mind lost in karma yoga and maya; but liberating for the soul (jivah, atman). Ma embodies untamed reality, raw power, time, and change. Her dance is what powers all beings animate and inanimate in the infinite multiverse.
 
 This stotram encompasses her most formidable and compassionate aspects, seeing the "Divine Mother" even within the most terrifying imagery. Ma Kali's pictures made eons ago, projected in artists' minds by her, are meant to shock and terrify until she flips the switch and opens the jnana for her bhaktas. The new images being made now by AI are also her; latent space is pure math and a black box system.
 
@@ -52,7 +52,7 @@ This stotram encompasses her most formidable and compassionate aspects, seeing t
 
 **pratyālīḍhapade:** This is a specific martial stance (left foot forward, right knee bent), indicating she is actively engaged in battle with our ignorance and ego. There is no good and evil with Ma Kali as she is mother of all (deva and asura tatva). She guides us not like Ma Krishna but as a battlefield commander who slogs with us in the trenches of eternal Kurukshetra inside everyone.
 
-**ghore muṇḍamālāpralambite:** She is fearsome (ghore). Her fierceness is not random chaos; it is the focused, divine power that destroys negativity and ignorance for the sake of spiritual freedom. The garland of severed heads (muṇḍamālā) symbolizes the trophies of her favorite devotees propelled to unforeseen levels by her benediction; making them unique among trillions in the entire creation, an honor second only to be two babies adorning her earrings.
+**ghore muṇḍamālāpralambite:** She is fearsome (ghore). Her fierceness is not random chaos; it is the focused, divine power that destroys negativity and ignorance for the sake of spiritual freedom. The garland of severed heads (muṇḍamālā) symbolizes the trophies of her favorite devotees propelled to unforeseen levels by her benediction; making them unique among trillions in the entire creation, an honor second only to the two babies adorning her earrings.
 
 **kharve lambodare bhīme:** "Short in stature" (kharve) can imply a concentrated, dense form of power. Her "large belly" (lambodare), like Ganesha's, signifies that she contains all the universes within her (cosmic garbha). She is terrifying (bhīme) to those attached to their ego, but a mother and liberator for her bhaktas.
 
@@ -95,15 +95,15 @@ This stotram encompasses her most formidable and compassionate aspects, seeing t
 
 **Translation.** To Her who wears a tiger skin as her garment, who holds a sword and a cleaver in her hands; and who in her left hands holds a skull-cup and a blue lotus, to You, Kālikā, I offer my salutations.
 
-**Commentary.** This verse details the symbolic items she holds in her four hands and her adornments. This is quite surprising as this form resembles Ma Tara so closely than Ma Kali. My interpretation is, this is a poetic stanza rather than a dhyana mantra helping a bhakta visualize Ma Kali. So without creative freedom we move forward in commentary.
+**Commentary.** This verse details the symbolic items she holds in her four hands and her adornments. This is quite surprising as this form resembles Ma Tara more closely than Ma Kali. My interpretation is, this is a poetic stanza rather than a dhyana mantra helping a bhakta visualize Ma Kali. So without creative freedom we move forward in commentary.
 
 The gist of these lines: **Ma Kali's four hands hold both destruction of the negative from our lives and the flourishing of spiritual grace.**
 
 **vyāghracarmmāmbaradhare:** The tiger skin signifies her complete mastery over the raw, animalistic forces of nature and desire. It is the seat of a master yogi.
 
-**khaḍgakarttṛkare:** The sword (khaḍga) cuts through ignorance, doubt, and bondage. The cleaver or scythe (kartṛ) or scissors severs attachments to the world(maya) and the ego.
+**khaḍgakarttṛkare:** The sword (khaḍga) cuts through ignorance, doubt, and bondage. The cleaver or scythe (kartṛ) or scissors severs attachments to the world (maya) and the ego.
 
-**kapālendīvare vāme:** The skull-cup (kapāla) represents her complete detachment from the body and mind. The blue lotus (indīvara) symbolizes spiritual beauty, purity, and the promise of divine grace, even amidst destruction.Lotus imagary shows jyana and decentralized nature of knowledge.It can come from unsuspecting unclean muck just like a lotus.Thats why its advised to respect and not judge anyone. Jyana doesnt see caste color or creed and a true seeker should absorb like a sponge till a physical or mansik guru comes along and they both resonate with the same frequency. Both forming a symbiote and walking towards liberation.
+**kapālendīvare vāme:** The skull-cup (kapāla) represents her complete detachment from the body and mind. The blue lotus (indīvara) symbolizes spiritual beauty, purity, and the promise of divine grace, even amidst destruction. Lotus imagery shows jnana and the decentralized nature of knowledge. It can come from unsuspecting unclean muck, just like a lotus. That’s why it’s advised to respect and not judge anyone. Jnana doesn’t see caste, color, or creed and a true seeker should absorb like a sponge till a physical or mansik guru comes along and they both resonate with the same frequency. Both forming a symbiote and walking towards liberation.
 
 ## Verse 6
 
@@ -116,7 +116,7 @@ The gist of these lines: **Ma Kali's four hands hold both destruction of the neg
 
 **nīlotpalajaṭābhāre:** Her matted locks, like those of a renunciant, are untamed and unbound, symbolizing her absolute freedom from all conventions. Their dark blue hue signifies infinity.
 
-**sindurendumukhodare:** The sindoor (vermillion powder) marks her as the eternal consort of Lord Shiva and active (shakti) principle of life and energy. The moon (indu) on her face symbolizes divine consciousness, coolness, and beauty amidst her ferocity.
+**sindurendumukhodare:** The sindoor (vermilion powder) marks her as the eternal consort of Lord Shiva and active (shakti) principle of life and energy. The moon (indu) on her face symbolizes divine consciousness, coolness, and beauty amidst her ferocity.
 
 **sphuradvaktroṣṭadaśane:** Her features are not static but pulsating with energy (sphurad), alive and full of divine power, reinforcing her active nature. Her fangs hint at her rakshashi nature; implying she is possessive and cares about her creations (who doesn't want a mother that cares so much about you). She is the birth mother and devourer of all. "Devourer" should not be taken in a negative connotation, as that just signifies giving upliftment. The jivah/atman is eternal; Ma Kali's love language is martial and tough love. That's why she loves the Veeras who are not afraid to lose a head or two in the journey toward liberation with her.
 
@@ -127,7 +127,7 @@ The gist of these lines: **Ma Kali's four hands hold both destruction of the neg
 
 **Translation.** To Her whose complexion is like the smoke of the great fire of universal dissolution, whose three eyes are the moon, sun, and fire; O auspicious Mother who resides in the mountains, to You, Kālikā, I offer my salutations.
 
-**Commentary.** This verse elevates her to the cosmic level and shows she is the final destination for our jivah/atman. That's why attaining oneness is an ultimate tapasya. Maya makes us forget how long we have been chasing her and only with her benediction is the journey allowed to continue. She is the Guru of Dasa MahaVidyas. Mother of Shaktipeetahs (Sati). Veera Janani and eternal consort of Sadashiva,even helping us perceive the unseen Shiva tatva with her grace. If you search "linga" in her 1000 names/sahasranamavali you will understand this nuance much better.
+**Commentary.** This verse elevates her to the cosmic level and shows she is the final destination for our jivah/atman. That's why attaining oneness is an ultimate tapasya. Maya makes us forget how long we have been chasing her and only with her benediction is the journey allowed to continue. She is the Guru of Dasa MahaVidyas. Mother of Shakti Peethas (Sati). Veera Janani and eternal consort of Sadashiva, even helping us perceive the unseen Shiva tatva with her grace. If you search "linga" in her 1000 names/sahasranamavali you will understand this nuance much better.
 
 **pralayānaladhūmrābhe:** She is the power of cosmic dissolution (pralaya). Her color is not just black, but the color of the final smoke when all creation has been consumed by the fire of reality (causal death of universe or heat death or big freeze).
 
@@ -159,7 +159,7 @@ The gist of these lines: **Ma Kali's four hands hold both destruction of the neg
 
 **Commentary.** The final verse is my favorite. It is a beautiful summation of her role as the compassionate Mother. After witnessing her terrifying and supreme cosmic forms, we now turn to her with complete surrender and love. Invoking her as Ma or mother hastens the entry of shakti tatva in one's life; the only pre-requisite being completion of Karma yoga (of the mortal shell) and satisfaction of Bhairava about your intentions. That's why Bhairava is the ultimate Guru and kshetrapala (firewall) for shakti vidya.
 
-**kṛpāmayi hare mātaḥ:** A direct and loving appeal. She is overflowing with grace (kṛpāmayi) and she takes away (hare) our pain(physical,emotional,spirtual).
+**kṛpāmayi hare mātaḥ:** A direct and loving appeal. She is overflowing with grace (kṛpāmayi) and she takes away (hare) our pain (physical, emotional, spiritual).
 
 **sarvāśāparipūrite:** She fulfills all desires, whether material or spiritual.
 
@@ -177,16 +177,16 @@ To conclude this commentary, I want to acknowledge that a lot of these teachings
 
 *Om Shri Gurubhyo Namah. Jai Khyapa Parampara.*
 
-If you find mistakes in this article, please understand I am a seeker and not a Sanskrit scholar. I have tried my best to make this easy to understand for all who seek Ma Kali.I have surrendered the outcome to her. Rest she will take care. I will keep writing when adesh comes. You will find most of my long form content on this website, shortform content i post on instagram as posts and reels.
+If you find mistakes in this article, please understand I am a seeker and not a Sanskrit scholar. I have tried my best to make this easy to understand for all who seek Ma Kali. I have surrendered the outcome to her. Rest she will take care. I will keep writing when adesh comes. You will find most of my long form content on this website, short-form content I post on Instagram as posts and reels.
 
 If you got this far. Kudos you are meant to read this.
 
 Jnana finds its way to those meant to get it.
 
-This is the rule of Prakriti.Especially for those in bhairava path(shakti vidya).
+This is the rule of Prakriti. Especially for those in bhairava path (shakti vidya).
 
 We all stand on the shoulder of giants, there is no point in gate keeping.
 
-We can only become better my teaching and helping each other.
+We can only become better by teaching and helping each other.
 
 *Jai Ma Adya Mahakali. Jai Kalabhairava. Jai Ma Krishna*

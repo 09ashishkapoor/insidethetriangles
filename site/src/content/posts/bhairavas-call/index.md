@@ -16,7 +16,7 @@ You protect the ones who kneel to you.
 
 You cut the ego, proud and vain,
 Yet you heal the deepest pain.
-With Kaali’s love, you dance so free,
+With Kali’s love, you dance so free,
 You are the path, the key to see.
 
 Chant your name, just one time,

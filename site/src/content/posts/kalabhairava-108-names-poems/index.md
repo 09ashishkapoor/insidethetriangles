@@ -27,7 +27,7 @@ You can read [the first name, KalaBhairavaDevaya](/posts/kalabhairava-name-001-k
 
 In order. The namavali is not alphabetical and it is not thematic; it moves, and the movement is the point. Reading name 60 before name 4 is like entering a house through a window.
 
-One name is published each morning at six, India time, and the whole series will take a little over three months to complete. [The series page](/poems/108-names/) lists every name released so far, in namavali order, and there is a [feed of the series alone](/feed/108-names.xml) if you would rather be told when the next one arrives than remember to look.
+One name is published each day, and the whole series will take a little over three months to complete. [The series page](/poems/108-names/) lists every name released so far, in namavali order, and there is a [feed of the series alone](/feed/108-names.xml) if you would rather be told when the next one arrives than remember to look.
 
 If you want to read ahead of the published poems, the source articles are there and they are generous. If you want to sit with one name for a day, that is what the poems were written for. A hundred and eight days is not a long time to spend on a single question, and the question is the same one the list asks from its first line: what is it that holds all of this, and what does it want from me?
 

@@ -1,5 +1,9 @@
 {
   "generated_at": "2026-11-16T04:39:25.030Z",
+  "text_edits": {
+    "date": "2026-12-15",
+    "note": "Body-text hashes re-recorded after an approved copy-edit pass."
+  },
   "base_url": "http://127.0.0.1:4173",
   "build": {
     "files_written_by_eleventy": 38,
@@ -57,12 +61,12 @@
     {
       "url": "/posts/update-migration-complete-2026-03-30/",
       "source_file": "src/posts/update-migration-complete-2026-03-30.md",
-      "title": "Update — 11ty migration complete — Inside The Triangles",
+      "title": "Update: 11ty Migration Complete — Inside The Triangles",
       "canonical": "https://insidethetriangles.com/posts/update-migration-complete-2026-03-30/",
-      "h1": "Update — 11ty migration complete",
+      "h1": "Update: 11ty Migration Complete",
       "status": 200,
-      "text_sha256": "44dbd48532c16a6fbbaa1e41054db854fb3fed60b678a4856edb1500ddc078d0",
-      "text_chars": 291
+      "text_sha256": "41730cd11971b21a05da4bb12790ae624c9a92f26ba3338ba7028e48b243e054",
+      "text_chars": 323
     },
     {
       "url": "/posts/kalabhairava-ashtakam-breakdown-of-verses-with-commentary-in-english/",
@@ -71,8 +75,8 @@
       "canonical": "https://insidethetriangles.com/posts/kalabhairava-ashtakam-breakdown-of-verses-with-commentary-in-english/",
       "h1": "Kalabhairava Ashtakam: Breakdown of Verses with Commentary in English",
       "status": 200,
-      "text_sha256": "61f1a72b6c5212ad6210db6a28f14705f7a5e0a9a1e027668c16213d3d1dacbe",
-      "text_chars": 20436
+      "text_sha256": "4a03ab69745b1f38f27be33ede3fce3e1c84c3cb1b696e21a5f0698a19390387",
+      "text_chars": 20443
     },
     {
       "url": "/posts/shri-kali-tandava-stotram-translation-and-commentary/",
@@ -81,15 +85,15 @@
       "canonical": "https://insidethetriangles.com/posts/shri-kali-tandava-stotram-translation-and-commentary/",
       "h1": "Shri Kali Tandava Stotram: Translation and Commentary",
       "status": 200,
-      "text_sha256": "4f1a99af70a205d9f82eabf5bf7aadeac36bc255b6e7fb0af0ce3d4828aa18ca",
-      "text_chars": 16257
+      "text_sha256": "8974f308cae07a4797aa445571148f02d13e04fa691ebcf8a305468a2ee91f32",
+      "text_chars": 16279
     },
     {
       "url": "/posts/bhairava-the-light-within/",
       "source_file": "src/posts/bhairava-the-light-within.md",
-      "title": "Bhairava - The Light Within — Inside The Triangles",
+      "title": "Bhairava: The Light Within — Inside The Triangles",
       "canonical": "https://insidethetriangles.com/posts/bhairava-the-light-within/",
-      "h1": "Bhairava - The Light Within",
+      "h1": "Bhairava: The Light Within",
       "status": 200,
       "text_sha256": "de6b2c2987521e19fb41fd5ad75e7ee7724f7720aff5027b900eb2ea5393c10e",
       "text_chars": 282
@@ -101,8 +105,8 @@
       "canonical": "https://insidethetriangles.com/posts/the-green-weaver-of-shadows-2/",
       "h1": "The Green Weaver of Shadows",
       "status": 200,
-      "text_sha256": "848390172c65a1f239f1218c7976da421cb9e6dcda1bfeb71ef22f3709d237da",
-      "text_chars": 1102
+      "text_sha256": "9ca07cea75c671692544af519f93df011d3825ffc6e41429870a53533d71f8d7",
+      "text_chars": 1103
     },
     {
       "url": "/posts/the-serpents-heart/",
@@ -111,28 +115,28 @@
       "canonical": "https://insidethetriangles.com/posts/the-serpents-heart/",
       "h1": "The Serpent’s Heart",
       "status": 200,
-      "text_sha256": "9d82359d40dd27356b9963b7d2fbc42a1d17bc1ea973e528aea1eab4c33b3f60",
-      "text_chars": 947
+      "text_sha256": "2343b98e642d007df4696db1db23a649d5ac3333fd39c970f4f9498a49cd6f39",
+      "text_chars": 948
     },
     {
       "url": "/posts/mahakala-and-kalabhairava-simplified-2/",
       "source_file": "src/posts/mahakala-and-kalabhairava-simplified-2.md",
-      "title": "Mahakala and KalaBhairava - Simplified — Inside The Triangles",
+      "title": "Mahakala and Kalabhairava: Simplified — Inside The Triangles",
       "canonical": "https://insidethetriangles.com/posts/mahakala-and-kalabhairava-simplified-2/",
-      "h1": "Mahakala and KalaBhairava - Simplified",
+      "h1": "Mahakala and Kalabhairava: Simplified",
       "status": 200,
-      "text_sha256": "2248debc341e7c16af4db974c600aeabfd322401773b160bdb18c1ead23b4373",
-      "text_chars": 1805
+      "text_sha256": "d069b07c667d178dccd2ecad7a006cad42c118179baef4f467b34bcb6ef82e2a",
+      "text_chars": 1794
     },
     {
       "url": "/posts/the-eternal-dance-of-creation-and-destruction-maa-kali-and-parashuramas-cosmic-mission/",
       "source_file": "src/posts/the-eternal-dance-of-creation-and-destruction-maa-kali-and-parashuramas-cosmic-mission.md",
-      "title": "The Eternal Dance of Creation and Destruction: Maa Kali and Parashurama’s Cosmic Mission — Inside The Triangles",
+      "title": "The Eternal Dance of Creation and Destruction: Ma Kali and Parashurama’s Cosmic Mission — Inside The Triangles",
       "canonical": "https://insidethetriangles.com/posts/the-eternal-dance-of-creation-and-destruction-maa-kali-and-parashuramas-cosmic-mission/",
-      "h1": "The Eternal Dance of Creation and Destruction: Maa Kali and Parashurama’s Cosmic Mission",
+      "h1": "The Eternal Dance of Creation and Destruction: Ma Kali and Parashurama’s Cosmic Mission",
       "status": 200,
-      "text_sha256": "e12a5440dc21c0f3259eb513b4ba0e260f3165fe02ae66d5b7e81090bb21971d",
-      "text_chars": 3703
+      "text_sha256": "ce940790458e9822aa906851e291f39127f04a4a73466c6a4e7c35cc2b3f828f",
+      "text_chars": 3709
     },
     {
       "url": "/posts/navigating-the-dance-of-material-and-spiritual-a-path-through-divine-feminine-wisdom/",
@@ -141,8 +145,8 @@
       "canonical": "https://insidethetriangles.com/posts/navigating-the-dance-of-material-and-spiritual-a-path-through-divine-feminine-wisdom/",
       "h1": "Navigating the Dance of Material and Spiritual: A Path Through Divine Feminine Wisdom",
       "status": 200,
-      "text_sha256": "3b1e1b3e33f52069c9207d8a6fcbfedd15cd4368c5f167d01d3707f471782183",
-      "text_chars": 3848
+      "text_sha256": "ab947b7c1d51c7ef3461f994df580121a91273d81755731e1aafca53519600ac",
+      "text_chars": 3856
     },
     {
       "url": "/posts/navigating-spiritual-uncertainty-embracing-collapse-and-transformation/",
@@ -151,18 +155,18 @@
       "canonical": "https://insidethetriangles.com/posts/navigating-spiritual-uncertainty-embracing-collapse-and-transformation/",
       "h1": "Navigating Spiritual Uncertainty: Embracing Collapse and Transformation",
       "status": 200,
-      "text_sha256": "7ce6f186f49dc11dcbb29f3e6f1f441bd32fcec45d8b36b867bbabca8311163a",
-      "text_chars": 3288
+      "text_sha256": "9c548d1722cfcfa3196b1448ec55f698629c1c097b2668b79e7ad9b705edb29a",
+      "text_chars": 3280
     },
     {
       "url": "/posts/bhairava-the-veil-keeper/",
       "source_file": "src/posts/bhairava-the-veil-keeper.md",
-      "title": "Bhairava: The Veil keeper — Inside The Triangles",
+      "title": "Bhairava: The Veil Keeper — Inside The Triangles",
       "canonical": "https://insidethetriangles.com/posts/bhairava-the-veil-keeper/",
-      "h1": "Bhairava: The Veil keeper",
+      "h1": "Bhairava: The Veil Keeper",
       "status": 200,
-      "text_sha256": "1b2d8e7e5f8e1b2dc81bef9dfb365f4d76cc6e2fdb9b74202ef529cc8985a57e",
-      "text_chars": 995
+      "text_sha256": "22d9e3c23552c6f1758238da7faca6a6d223f172211567a55d58aeeddf973493",
+      "text_chars": 996
     },
     {
       "url": "/posts/the-alchemy-of-desire-transforming-physicality-into-spiritual-mastery/",
@@ -171,8 +175,8 @@
       "canonical": "https://insidethetriangles.com/posts/the-alchemy-of-desire-transforming-physicality-into-spiritual-mastery/",
       "h1": "The Alchemy of Desire: Transforming Physicality into Spiritual Mastery",
       "status": 200,
-      "text_sha256": "91ffed96d4b7373331619f78f0bb9ad999092d87e976ab36122021068e03dd13",
-      "text_chars": 3075
+      "text_sha256": "7464d0ba7b1aa4605ea14307894285c77c9aea39d84ec3ac36615e1ec8cba0f5",
+      "text_chars": 3080
     },
     {
       "url": "/posts/embracing-simplicity-and-devotion-in-kali-yuga-a-path-forward/",
@@ -181,8 +185,8 @@
       "canonical": "https://insidethetriangles.com/posts/embracing-simplicity-and-devotion-in-kali-yuga-a-path-forward/",
       "h1": "Embracing Simplicity and Devotion in Kali Yuga: A Path Forward",
       "status": 200,
-      "text_sha256": "12f1f0371f62e0b78d2831fc7ab5c85fbc7723e3d09e902d9454bfd15a7b6433",
-      "text_chars": 2642
+      "text_sha256": "dbe356729affb7e7d5d3820e37bc0b781c4cc2d948c3488f78f0c4f9d098781f",
+      "text_chars": 2649
     },
     {
       "url": "/posts/the-reawakening-of-kanda-bhairava-sacred-order-and-cosmic-balance/",
@@ -191,28 +195,28 @@
       "canonical": "https://insidethetriangles.com/posts/the-reawakening-of-kanda-bhairava-sacred-order-and-cosmic-balance/",
       "h1": "The Reawakening of Kanda Bhairava: Sacred Order and Cosmic Balance",
       "status": 200,
-      "text_sha256": "23574d13e88a1523f3af701498de3928d8dbd7d4953bda408106f43b4949608c",
-      "text_chars": 4511
+      "text_sha256": "5ec55dce93185367102eb38efab131192160eda41a201a138972e387bc6d895c",
+      "text_chars": 4556
     },
     {
       "url": "/posts/the-timeless-path-of-kand-bhairava-awakening-to-the-tantric-truth-2/",
       "source_file": "src/posts/the-timeless-path-of-kand-bhairava-awakening-to-the-tantric-truth-2.md",
-      "title": "The Timeless Path of Cand Bhairava: Awakening to the Tantric Truth — Inside The Triangles",
+      "title": "The Timeless Path of Kanda Bhairava: Awakening to the Tantric Truth — Inside The Triangles",
       "canonical": "https://insidethetriangles.com/posts/the-timeless-path-of-kand-bhairava-awakening-to-the-tantric-truth-2/",
-      "h1": "The Timeless Path of Cand Bhairava: Awakening to the Tantric Truth",
+      "h1": "The Timeless Path of Kanda Bhairava: Awakening to the Tantric Truth",
       "status": 200,
-      "text_sha256": "555ceae54d1f57833aa06eb7cb06a4554e40beca34f9ffa641e2766961d5f94b",
-      "text_chars": 3062
+      "text_sha256": "ff3710f25e84e546ac25319d1234d5a2375a4b7017604638327a73f88c8e4ac3",
+      "text_chars": 3084
     },
     {
       "url": "/posts/bhairava-nama-japa-2/",
       "source_file": "src/posts/bhairava-nama-japa-2.md",
-      "title": "Bhairava - Nama Japa — Inside The Triangles",
+      "title": "Bhairava: Nama Japa — Inside The Triangles",
       "canonical": "https://insidethetriangles.com/posts/bhairava-nama-japa-2/",
-      "h1": "Bhairava - Nama Japa",
+      "h1": "Bhairava: Nama Japa",
       "status": 200,
-      "text_sha256": "b04fb809f4a5c8b1dda36465d1df24e56716b5510dc319f3965e679ac46e5448",
-      "text_chars": 1671
+      "text_sha256": "e51d84f351b9f207ee1dfd53a2b11f28bfcba9368022411b98c83aa9be65a03a",
+      "text_chars": 1675
     },
     {
       "url": "/posts/bhairava-no-fear-2/",
@@ -221,15 +225,15 @@
       "canonical": "https://insidethetriangles.com/posts/bhairava-no-fear-2/",
       "h1": "Bhairava No Fear",
       "status": 200,
-      "text_sha256": "cbc640b8f4707f743b5b6b6ecca8deb03278e655ebe3cb2c7c3407dfd683f11d",
-      "text_chars": 870
+      "text_sha256": "ca3f96c32dc03747bcfb85100a2abbb2223e34237d9698645e7e590218716024",
+      "text_chars": 866
     },
     {
       "url": "/posts/be-a-child-in-the-lap-of-ma-kali/",
       "source_file": "src/posts/be-a-child-in-the-lap-of-ma-kali.md",
-      "title": "Be a Child in the lap of Ma Kali — Inside The Triangles",
+      "title": "Be a Child in the Lap of Ma Kali — Inside The Triangles",
       "canonical": "https://insidethetriangles.com/posts/be-a-child-in-the-lap-of-ma-kali/",
-      "h1": "Be a Child in the lap of Ma Kali",
+      "h1": "Be a Child in the Lap of Ma Kali",
       "status": 200,
       "text_sha256": "96afec0fe4bd5532fe149c05c7f6dcd7227501b3606c79c8fb2bf2091ebd60ad",
       "text_chars": 1117
@@ -237,12 +241,12 @@
     {
       "url": "/posts/home-your-sacred-ground/",
       "source_file": "src/posts/home-your-sacred-ground.md",
-      "title": "Home - Your Sacred Ground — Inside The Triangles",
+      "title": "Home: Your Sacred Ground — Inside The Triangles",
       "canonical": "https://insidethetriangles.com/posts/home-your-sacred-ground/",
-      "h1": "Home - Your Sacred Ground",
+      "h1": "Home: Your Sacred Ground",
       "status": 200,
-      "text_sha256": "de0da1316e44efcf45548c77ebc033703d5d43354779dacb9a1c21a27df84715",
-      "text_chars": 3853
+      "text_sha256": "f0fa599db19d76a707f61e6e1be9873f0c8945c5582b682fce62d499cb4497c7",
+      "text_chars": 3857
     },
     {
       "url": "/posts/kali-is-krishna-is-kali/",
@@ -261,7 +265,7 @@
       "canonical": "https://insidethetriangles.com/posts/skanda-the-storm/",
       "h1": "Skanda the Storm",
       "status": 200,
-      "text_sha256": "7943effaee7453e36d204cc9e46c59440dfa3a0bf5c6e6ad9212d6eb06bf82fa",
+      "text_sha256": "baa3c4f82b0a8b8d66e74f051360f6d10299e0f3888888d6d1e9d809cdabf4b8",
       "text_chars": 561
     },
     {
@@ -271,8 +275,8 @@
       "canonical": "https://insidethetriangles.com/posts/bhairavas-call/",
       "h1": "Bhairava’s Call",
       "status": 200,
-      "text_sha256": "8a3addb0db5412e25ceac7cae0e13242262e2dc9ad4f8647b696552c3fa03276",
-      "text_chars": 524
+      "text_sha256": "9e57b332acb21b1d0c26232163fc7b0cfb5fc667919d1a38f58cf6dc173be430",
+      "text_chars": 523
     },
     {
       "url": "/posts/bhairava-unbound/",
@@ -281,7 +285,7 @@
       "canonical": "https://insidethetriangles.com/posts/bhairava-unbound/",
       "h1": "Bhairava, Unbound",
       "status": 200,
-      "text_sha256": "41e6963b7ff2a7b1dade8268824a82cbf963acfd44ba3cf89ff27984ee3d1846",
+      "text_sha256": "5923b2dcac82c3f64687ba09dee744e70d1100e47fa95df0193bec24f353b88c",
       "text_chars": 619
     },
     {
@@ -291,8 +295,8 @@
       "canonical": "https://insidethetriangles.com/posts/adyas-call/",
       "h1": "Adya's Call",
       "status": 200,
-      "text_sha256": "72274beefe178e6428dad360ea506c1954f32811247f9314e4940d9b829e686a",
-      "text_chars": 618
+      "text_sha256": "476c2ee0081506a2669fc1fe7f291380e453123c48ce0c64228b26a444ab04f5",
+      "text_chars": 619
     },
     {
       "url": "/posts/adya-ma-my-mother-divine/",
@@ -301,8 +305,8 @@
       "canonical": "https://insidethetriangles.com/posts/adya-ma-my-mother-divine/",
       "h1": "Adya Ma, My Mother Divine",
       "status": 200,
-      "text_sha256": "044b7cd8e1dfc0e7aea8aca3801b4242903fbff4bf8f0cd0a8c80c9da09fa04d",
-      "text_chars": 405
+      "text_sha256": "5ce192dc03cd8e7b67e8a32784fbb890b26a5bbe598fcc58fdc97cb4d0c79d49",
+      "text_chars": 404
     },
     {
       "url": "/posts/adya-the-originless-one/",
@@ -311,8 +315,8 @@
       "canonical": "https://insidethetriangles.com/posts/adya-the-originless-one/",
       "h1": "Adya: The Originless One",
       "status": 200,
-      "text_sha256": "8e5c16f2583471e73f9c12a3c33bf0db7b54b8472e6e4c6869b60a53c99c35e2",
-      "text_chars": 1103
+      "text_sha256": "6f562e5ebad88bbf02c76cdc503e96d67fc621dbd4a50a6e8993c986f2f581a8",
+      "text_chars": 1107
     },
     {
       "url": "/posts/ode-to-adya-ma/",
@@ -331,38 +335,38 @@
       "canonical": "https://insidethetriangles.com/posts/adya-ma-the-primordial-mother/",
       "h1": "Adya Ma: The Primordial Mother",
       "status": 200,
-      "text_sha256": "cec2f7903946de92d1c85872c7a2d3890970ff65e2b889115b79445e15931168",
-      "text_chars": 1134
+      "text_sha256": "3fcf9eb5c08ff0044e0efc269339389e8bdd1ba6204b37a5b065aa18e28aedcc",
+      "text_chars": 1133
     },
     {
       "url": "/posts/maa-adya-the-red-pill-2/",
       "source_file": "src/posts/maa-adya-the-red-pill-2.md",
-      "title": "Maa Adya : the red pill — Inside The Triangles",
+      "title": "Ma Adya: The Red Pill — Inside The Triangles",
       "canonical": "https://insidethetriangles.com/posts/maa-adya-the-red-pill-2/",
-      "h1": "Maa Adya : the red pill",
+      "h1": "Ma Adya: The Red Pill",
       "status": 200,
-      "text_sha256": "d50de88e417a8b774d279fb0b5a7d89739847c229070af5df5f3fa7086179aed",
-      "text_chars": 587
+      "text_sha256": "92ec4261271abe818ae1984ac7490d69a1cd2192adab826caba3d72d055e9095",
+      "text_chars": 588
     },
     {
       "url": "/posts/ode-to-adya-maa-from-a-ganda-bacha-wayward-child/",
       "source_file": "src/posts/ode-to-adya-maa-from-a-ganda-bacha-wayward-child.md",
-      "title": "Ode to Adya Maa from a Ganda bacha (wayward child) — Inside The Triangles",
+      "title": "Ode to Adya Ma from a Ganda Bacha (Wayward Child) — Inside The Triangles",
       "canonical": "https://insidethetriangles.com/posts/ode-to-adya-maa-from-a-ganda-bacha-wayward-child/",
-      "h1": "Ode to Adya Maa from a Ganda bacha (wayward child)",
+      "h1": "Ode to Adya Ma from a Ganda Bacha (Wayward Child)",
       "status": 200,
-      "text_sha256": "6a68756b442a3ca769570d0d8a956fa33aa795143696c1ecb8df5fcf6ae5d261",
+      "text_sha256": "fda80142aa2cfc9251d4e78a65785b98674172f1ecdd4fd6cf1a2f6483bde47b",
       "text_chars": 2296
     },
     {
       "url": "/posts/jai-maa-adya/",
       "source_file": "src/posts/jai-maa-adya.md",
-      "title": "Jai Maa Adya — Inside The Triangles",
+      "title": "Jai Ma Adya — Inside The Triangles",
       "canonical": "https://insidethetriangles.com/posts/jai-maa-adya/",
-      "h1": "Jai Maa Adya",
+      "h1": "Jai Ma Adya",
       "status": 200,
-      "text_sha256": "d229595d0081d929a91fc503453e68aa0c40819b2fc4517db40970a1b87d06b3",
-      "text_chars": 332
+      "text_sha256": "17e8e37fa4af64a2c04c0f67af313cc07669d312ce37e02c72a5d90db8d8bbb0",
+      "text_chars": 334
     },
     {
       "url": "/feed.xml",

@@ -39,4 +39,4 @@ And let the power rise, encompassing all.
 For Bhairava’s wisdom, burning bright,
 Will illuminate the darkness, and set things right.
 
-Jai Ma Adya , Jai Kalbhairav Baba
+Jai Ma Adya, Jai Kalabhairava Baba

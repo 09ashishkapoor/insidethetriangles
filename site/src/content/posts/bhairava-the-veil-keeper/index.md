@@ -1,17 +1,17 @@
 ---
-title: "Bhairava: The Veil keeper"
+title: "Bhairava: The Veil Keeper"
 slug: bhairava-the-veil-keeper
 date: 2025-07-09T20:47:02.000Z
 form: poem
 deity: [bhairava]
 excerpt: Oh, fierce one, with eyes that flash like thunder, / A tempest in form, yet a gentle heart under.
 image: ./cover.jpg
-imageAlt: "Bhairava: The Veil keeper"
+imageAlt: "Bhairava: The Veil Keeper"
 ---
 
 Oh, fierce one, with eyes that flash like thunder,
 A tempest in form, yet a gentle heart under.
-A fulcrum of dawn and dusk, you are a Shepard of opposing sides.
+A fulcrum of dawn and dusk, you are a Shepherd of opposing sides.
 In you, destruction and creation find their voice.
 Where others see sin, you see only a choice made,
 guiding orphans in this yuga of venom and vice.
