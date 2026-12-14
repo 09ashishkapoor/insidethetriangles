@@ -22,7 +22,7 @@ const canonical = new URL(Astro.url.pathname, site.url).href;
 const pageDescription = seoDescription(description.replace(/ \/ /g, " "));
 const imageUrl = image ? new URL(image, site.url).href : undefined;
 const shareUrl = ogImage ? new URL(ogImage, site.url).href : imageUrl;
-const logoUrl = new URL("/favicon.svg", site.url).href;
+const logoUrl = new URL("/favicon-512.png", site.url).href;
 
 const graph: Record<string, unknown>[] = [
 	{
@@ -91,7 +91,11 @@ if (indexable && type === "article") {
 		<title>{title}</title>
 		<meta name="description" content={pageDescription} />
 		{indexable && <link rel="canonical" href={canonical} />}
+		<link rel="icon" href="/favicon.ico" sizes="32x32" />
 		<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+		<link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48" />
+		<link rel="icon" href="/favicon-96.png" type="image/png" sizes="96x96" />
+		<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 		<link rel="alternate" type="application/rss+xml" title={site.name} href="/feed.xml" />
 		<link rel="preconnect" href="https://fonts.googleapis.com" />
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />

@@ -64,6 +64,8 @@ thumbnails. `scripts/cards.mjs` draws the 1200×630 OG card for each post into `
 that folder is generated and gitignored. It skips cards newer than the post/cover and is the only step that
 launches a browser. `npm run build` runs it before Astro; `npm run build:fast` does not.
 
+`node scripts/favicons.mjs` regenerates the icon set from `public/favicon.svg`.
+
 ## Daily release (the Kalabhairava 108 names)
 
 Queued poems live in `content/queue/<slug>.md`, one file per name, where `<slug>` is the sister site's
