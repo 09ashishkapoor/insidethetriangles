@@ -1,7 +1,9 @@
 #!/usr/bin/env node
 // check-output.mjs — the URL contract, after astro build.
 // Every baseline URL must exist as a file in dist/; the post count, sitemap count and feed count must
-// match the frozen contract. The text hashes are checked by tests/url-parity.spec.ts against a server.
+// match the frozen contract. Every absolute URL on the site's own domain is resolved inside dist/,
+// because CI never fetches the live domain (see .lycheeignore). The text hashes are checked by
+// tests/url-parity.spec.ts against a server.
 
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
@@ -11,11 +13,10 @@ const DIST = join(SITE, "dist");
 const baseline = JSON.parse(readFileSync(join(SITE, "..", "migration", "url-parity.json"), "utf8"));
 
 const fileFor = (url) => {
-	if (url === "/") return join(DIST, "index.html");
-	if (url === "/feed.xml") return join(DIST, "feed.xml");
-	if (url === "/sitemap.xml") return join(DIST, "sitemap.xml");
-	if (url === "/llms.txt") return join(DIST, "llms.txt");
-	const clean = url.replace(/^\/|\/$/g, "");
+	const clean = url.replace(/^\/+|\/+$/g, "");
+	if (!clean) return join(DIST, "index.html");
+	if (clean === "404") return join(DIST, "404.html");
+	if (/\.[a-z0-9]+$/i.test(clean)) return join(DIST, clean);
 	return join(DIST, clean, "index.html");
 };
 
@@ -54,6 +55,30 @@ if (missingCards.length) {
 	process.exit(1);
 }
 
+// Self-domain URLs are excluded from lychee so CI never fetches the live site; they are verified here
+// instead, against the build. Covers canonical, og:url, JSON-LD, feed, sitemap and in-body links.
+const SELF_URL = /https?:\/\/(?:www\.)?insidethetriangles\.com(?![\w.-])[^\s"'<>)\]]*/gi;
+const walk = (dir) =>
+	readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
+		const path = join(dir, entry.name);
+		return entry.isDirectory() ? walk(path) : [path];
+	});
+
+const selfUrls = new Map();
+for (const file of walk(DIST).filter((path) => /\.(?:html|xml|txt)$/i.test(path))) {
+	for (const [url] of readFileSync(file, "utf8").matchAll(SELF_URL)) {
+		const path = url.replace(/^https?:\/\/(?:www\.)?insidethetriangles\.com/i, "").split(/[?#]/)[0] || "/";
+		selfUrls.set(url, path);
+	}
+}
+
+const brokenSelfUrls = [...selfUrls].filter(([, path]) => !existsSync(fileFor(path)));
+if (brokenSelfUrls.length) {
+	console.error(`✗ ${brokenSelfUrls.length} self URL${brokenSelfUrls.length === 1 ? "" : "s"} with no file in dist/`);
+	for (const [url] of brokenSelfUrls) console.error(`  ${url}`);
+	process.exit(1);
+}
+
 console.log(
-	`✓ output — ${baseline.urls.length} baseline URLs, ${allPosts.length} posts, ${locs} sitemap locs, ${items} feed items, ${cardDirs.length} OG cards`,
+	`✓ output — ${baseline.urls.length} baseline URLs, ${allPosts.length} posts, ${locs} sitemap locs, ${items} feed items, ${cardDirs.length} OG cards, ${selfUrls.size} self URLs`,
 );
