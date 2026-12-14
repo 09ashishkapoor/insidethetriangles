@@ -1,6 +1,8 @@
 # Content audit — the archive before the Astro port
 
-**Baseline:** 2026-11-15. 32 posts, 13,328 words, 36 HTML pages, 38 files written by Eleventy. Nothing in
+**Baseline:** 2026-11-15. 32 posts, 13,328 words, 36 HTML pages, 38 files written by Eleventy. **Post-migration
+update:** `just-getting-started` was removed on 2026-12-14 and now redirects to `/articles/` via
+`site/public/_redirects`. Nothing in
 `src/posts/` has been changed. The proposal per post is in
 [`site-11ty/content/migration-report.md`](../site-11ty/content/migration-report.md); the frozen URL contract is
 [`migration/url-parity.json`](url-parity.json); the image ledger is

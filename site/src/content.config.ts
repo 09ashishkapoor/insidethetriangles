@@ -29,8 +29,8 @@ const posts = defineCollection({
 		image: image().optional(),
 		imageAlt: z.string().min(1).optional(),
 	}).superRefine((data, ctx) => {
-		// A site update may carry no deity (the approved `—` on "Just Getting Started").
-		// Everything else must choose one; the build is the door.
+		// A site update may carry no deity; everything else must choose one.
+		// The build is the door.
 		if (data.form !== "update" && data.deity.length === 0) {
 			ctx.addIssue({
 				code: "custom",
