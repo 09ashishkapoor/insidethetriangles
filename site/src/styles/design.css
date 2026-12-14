@@ -212,9 +212,8 @@ footer .f-r p{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-t
   .wrap{padding:0 20px}
   .bar-in{height:auto;flex-wrap:wrap;gap:6px;padding-top:9px;padding-bottom:8px}
   .brand{flex:1}
-  nav.top{gap:16px;order:3;width:100%;overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none;
+  nav.top{gap:16px;order:3;width:100%;
     padding-bottom:2px;border-top:1px solid rgba(196,146,43,.10);padding-top:7px}
-  nav.top::-webkit-scrollbar{display:none}
   nav.top a{font-size:12px;letter-spacing:.1em;white-space:nowrap}
   .brand span{display:inline;font-size:12px;letter-spacing:.12em}
   .bar-tools a{padding:6px 9px;font-size:12px}

@@ -107,6 +107,36 @@
 	margin: 2em 0;
 }
 
+/* On a phone a prose post has to read at the weight the verse already sets: 18px, looser leading,
+   and a paragraph gap that clears a full line. The header summary also loses the rule that pushed
+   its text 15px right of the title and body, so the whole article shares one left edge. */
+@media (max-width: 860px) {
+	.prose p,
+	.prose li {
+		font-size: 18px;
+	}
+	.prose p {
+		line-height: 1.7;
+		margin-bottom: 1.5em;
+	}
+	/* The pull-quote already sets 20px display serif; at 18px Cormorant's smaller x-height would
+	   read as fine print next to 18px sans, so only its gap follows the looser paragraphs. */
+	.prose blockquote {
+		margin: 1.6em 0;
+	}
+	.article-head .stand {
+		border-left: 0;
+		padding-left: 0;
+	}
+	/* Wrap the seven items instead of scrolling them past a clipped edge. */
+	nav.top {
+		flex-wrap: wrap;
+		overflow-x: visible;
+		row-gap: 2px;
+		padding-bottom: 6px;
+	}
+}
+
 /* stotram */
 .stotram .intro {
 	max-width: 62ch;
