@@ -15,6 +15,8 @@ const postDirs = readdirSync(POSTS, { withFileTypes: true })
 	.map((entry) => entry.name);
 const posts = postDirs.length + 1; // plus the named holding page, src/pages/posts/kali-is-krishna-is-kali.astro
 const poems = postDirs.filter((dir) => /^form:\s*poem\s*$/m.test(readFileSync(join(POSTS, dir, "index.md"), "utf8"))).length;
+// Only released names are content entries; the rest still sit in the queue.
+const series = postDirs.filter((dir) => /^kalabhairava-name-\d{3}-/.test(dir)).length;
 
 test("home presents the yantra, the archive and the four gates", async ({ page }) => {
 	await page.goto("/");
@@ -73,9 +75,26 @@ test("feed, sitemap and llms.txt keep their contracts", async ({ request }) => {
 
 	const sitemap = await request.get("/sitemap.xml");
 	expect(sitemap.status()).toBe(200);
-	expect((await sitemap.text()).match(/<loc>/g)?.length).toBe(4 + posts);
+	expect((await sitemap.text()).match(/<loc>/g)?.length).toBe(5 + posts);
 
 	const llms = await request.get("/llms.txt");
 	expect(llms.status()).toBe(200);
-	expect(await llms.text()).toContain("Inside The Triangles");
+	const llmsText = await llms.text();
+	expect(llmsText).toContain("Inside The Triangles");
+	expect(llmsText).toContain("## Articles");
+	expect(llmsText).toContain("## Series");
+});
+
+test("the 108-names hub lists every published name and links its feed", async ({ page, request }) => {
+	await page.goto("/poems/108-names/");
+	await expect(page.locator("h1").first()).toHaveText("The 108 Names of Kalabhairava");
+	await expect(page.locator("[data-series-list] li")).toHaveCount(series);
+	await expect(page.locator("[data-series-progress]")).toHaveText(`${series} of 108 published`);
+	await expect(page.locator('a[href="/feed/108-names.xml"]').first()).toBeVisible();
+
+	const feed = await request.get("/feed/108-names.xml");
+	expect(feed.status()).toBe(200);
+	const xml = await feed.text();
+	expect(xml).toContain("Inside The Triangles — Kalabhairava, 108 names");
+	expect(xml.match(/<item>/g)?.length).toBe(series);
 });

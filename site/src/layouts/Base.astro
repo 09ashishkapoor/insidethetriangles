@@ -15,9 +15,23 @@ interface Props {
 	date?: Date;
 	// A page that has no stable URL of its own (the 404 page) must not declare one.
 	indexable?: boolean;
+	// Nodes appended to the page's one @graph, for pages that need more than WebPage (the series hub).
+	jsonLd?: Record<string, unknown>[];
+	// Set on an article that belongs to a collection, so its BlogPosting says which one.
+	partOf?: { name: string; url: string };
 }
 
-const { title, description = site.description, image, ogImage, type = "website", date, indexable = true } = Astro.props;
+const {
+	title,
+	description = site.description,
+	image,
+	ogImage,
+	type = "website",
+	date,
+	indexable = true,
+	jsonLd,
+	partOf,
+} = Astro.props;
 const canonical = new URL(Astro.url.pathname, site.url).href;
 const pageDescription = seoDescription(description.replace(/ \/ /g, " "));
 const imageUrl = image ? new URL(image, site.url).href : undefined;
@@ -53,6 +67,7 @@ if (indexable && type === "article") {
 		mainEntityOfPage: canonical,
 		...(imageUrl ? { image: imageUrl } : {}),
 		...(date ? { datePublished: date.toISOString(), dateModified: date.toISOString() } : {}),
+		...(partOf ? { isPartOf: { "@type": "CollectionPage", "@id": partOf.url, name: partOf.name } } : {}),
 		author: {
 			"@type": "Person",
 			"@id": `${site.url}/about/#author`,
@@ -81,6 +96,8 @@ if (indexable && type === "article") {
 		publisher: { "@id": `${site.url}/#organization` },
 	});
 }
+
+if (jsonLd?.length) graph.push(...jsonLd);
 ---
 <!doctype html>
 <html lang="en">
