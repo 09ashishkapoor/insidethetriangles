@@ -3,7 +3,8 @@ import { render } from "astro:content";
 import Base from "./Base.astro";
 import type { Post } from "../lib/posts";
 import { minutes, slugOf } from "../lib/posts";
-import { deityName } from "../lib/site";
+import { isSeriesPost, seriesHub, seriesName } from "../lib/series";
+import { deityName, site } from "../lib/site";
 import { readableDate } from "../lib/text";
 import { parseStotram, renderPoem, renderStotram } from "../lib/verse";
 
@@ -20,6 +21,9 @@ const stotram = isStotram ? parseStotram(body) : null;
 const { Content } = await render(post);
 const card = `/images/og/${slugOf(post)}.jpg`;
 const deities = post.data.deity.map(deityName).join(" · ");
+const collection = isSeriesPost(post)
+	? { name: seriesName, url: new URL(seriesHub, site.url).href }
+	: undefined;
 ---
 <Base
 	title={`${post.data.title} — Inside The Triangles`}
@@ -28,6 +32,7 @@ const deities = post.data.deity.map(deityName).join(" · ");
 	ogImage={card}
 	type="article"
 	date={post.data.date}
+	partOf={collection}
 >
 	<article class="post">
 		<header class="article-head">

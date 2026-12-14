@@ -278,3 +278,46 @@ footer .jai {
 		grid-template-columns: 30px minmax(0, 1fr) 54px;
 	}
 }
+
+/* The series hub lists names, not thumbnails: number, the title over its excerpt, and the date. */
+.archive--names a {
+	grid-template-columns: 34px minmax(0, 1fr) 96px;
+	gap: 18px;
+	align-items: start;
+	padding: 14px 0;
+}
+.archive--names .no,
+.archive--names .dt {
+	line-height: 1.32;
+}
+/* The archive drops its date column below 1100px; the namavali needs the release date. */
+.archive--names .dt {
+	display: block;
+}
+.archive--names .nm {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+}
+.archive--names .ex {
+	font-size: 13.5px;
+	line-height: 1.55;
+	color: var(--ash);
+	max-width: 78ch;
+}
+.series-note {
+	font-size: 15px;
+	line-height: 1.6;
+	color: var(--bone-2);
+	margin: -6px 0 16px;
+}
+@media (max-width: 620px) {
+	.archive--names a {
+		grid-template-columns: 26px minmax(0, 1fr);
+		gap: 10px;
+	}
+	.archive--names .dt {
+		grid-column: 2;
+		text-align: left;
+	}
+}
