@@ -1,4 +1,20 @@
+import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { join } from "node:path";
+
 import { expect, test } from "@playwright/test";
+
+// The archive grows by one post per release; assert against content, not a frozen total.
+const POSTS = join(process.cwd(), "src", "content", "posts");
+const postDirs = readdirSync(POSTS, { withFileTypes: true })
+	.filter(
+		(entry) =>
+			entry.isDirectory() &&
+			!entry.name.startsWith("__") && // invalid-post.spec.ts creates __invalid__ while the suite runs
+			existsSync(join(POSTS, entry.name, "index.md")),
+	)
+	.map((entry) => entry.name);
+const posts = postDirs.length + 1; // plus the named holding page, src/pages/posts/kali-is-krishna-is-kali.astro
+const poems = postDirs.filter((dir) => /^form:\s*poem\s*$/m.test(readFileSync(join(POSTS, dir, "index.md"), "utf8"))).length;
 
 test("home presents the yantra, the archive and the four gates", async ({ page }) => {
 	await page.goto("/");
@@ -14,11 +30,11 @@ test("home presents the yantra, the archive and the four gates", async ({ page }
 test("the archive pages carry all pieces and the poems page is poem-only", async ({ page }) => {
 	await page.goto("/articles/");
 	await expect(page.locator("h1").first()).toHaveText("All Posts");
-	await expect(page.locator(".archive li")).toHaveCount(33);
+	await expect(page.locator(".archive li")).toHaveCount(posts);
 
 	await page.goto("/poems/");
 	await expect(page.locator("h1").first()).toHaveText("Poems");
-	await expect(page.locator(".archive li")).toHaveCount(14);
+	await expect(page.locator(".archive li")).toHaveCount(poems);
 });
 
 test("a poem renders as stanzas, not Ghost HTML", async ({ page }) => {
@@ -57,7 +73,7 @@ test("feed, sitemap and llms.txt keep their contracts", async ({ request }) => {
 
 	const sitemap = await request.get("/sitemap.xml");
 	expect(sitemap.status()).toBe(200);
-	expect((await sitemap.text()).match(/<loc>/g)?.length).toBe(37);
+	expect((await sitemap.text()).match(/<loc>/g)?.length).toBe(4 + posts);
 
 	const llms = await request.get("/llms.txt");
 	expect(llms.status()).toBe(200);

@@ -64,6 +64,54 @@ thumbnails. `scripts/cards.mjs` draws the 1200×630 OG card for each post into `
 that folder is generated and gitignored. It skips cards newer than the post/cover and is the only step that
 launches a browser. `npm run build` runs it before Astro; `npm run build:fast` does not.
 
+## Daily release (the Kalabhairava 108 names)
+
+Queued poems live in `content/queue/<slug>.md`, one file per name, where `<slug>` is the sister site's
+article slug (`kalabhairava-name-001-kala-bhairava-devaya.md` → `https://jaikhyapaparampara.com/articles/<slug>/`).
+Astro does not collect that folder, so a queued file never publishes by itself. Each file is:
+
+```markdown
+---
+title: "Kalabhairava, Name 1: KalaBhairavaDevaya"
+name: "KalaBhairavaDevaya"
+excerpt: "40–200 characters."
+---
+verse lines, at least four
+```
+
+`node scripts/release-next.mjs` takes the lowest-numbered queue file that has no post yet and writes
+`src/content/posts/<slug>/index.md` with `date` = today in Asia/Kolkata, `form: poem`, `deity: [bhairava]`,
+`image: ./cover.jpg`, `imageAlt` = the name, the queued body, and an italic attribution linking the source
+article. It copies `content/release-cover.jpg` (800×1347 JPEG) into the folder — identical bytes in every post,
+so git stores one blob — and prints one line. `--dry-run` prints what it would do and writes nothing.
+
+It refuses to release twice on the same Kolkata day (exit 2), fails on a malformed queue file or an occupied
+destination (exit 1, naming the file and the problem), and exits 0 when the queue is empty or exhausted.
+
+**Automation:** `.github/workflows/publish-daily.yml` runs at 00:30 UTC (06:00 Asia/Kolkata) and on manual
+dispatch. It runs the script, draws that post's OG card with `cards.mjs --only=<slug>`, commits both as
+`github-actions[bot]`, and pushes to `main` only when a post was released. An empty queue or a second run in
+one day makes no commit. The push is the publication: Cloudflare Pages rebuilds and Validation runs. The
+workflow needs only `contents: write` and uses the default `GITHUB_TOKEN`.
+
+**Publish the next one early, by hand:**
+
+```bash
+cd site
+node scripts/release-next.mjs
+node scripts/cards.mjs --only=<slug printed above>
+git add src/content/posts/<slug> public/images/og/<slug>.jpg
+git commit -m "publish: <slug>"
+git push origin main
+```
+
+Or push the same two files on a branch and merge the PR; `main` is the trigger either way.
+
+**Stop the series:** disable the workflow (Actions → Publish daily poem → Disable, or
+`gh workflow disable publish-daily.yml`) and leave the queue in place. Already-released posts stay up. To stop
+without touching Actions, move `content/queue/` out of the repo; the script then reports an empty queue and the
+workflow commits nothing.
+
 ## Tests
 
 - `tests/url-parity.spec.ts` — 39 baseline URLs return 200; titles/canonicals/h1s match; each post's
