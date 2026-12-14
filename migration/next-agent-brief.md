@@ -13,6 +13,11 @@ design, does not add a CMS, and does not change a URL or a word of post text.
 
 ## Implementation status — 2026-11-15
 
+**Post-migration update:** the owner removed the "Just Getting Started" welcome note on 2026-12-14.
+`/posts/just-getting-started/` is now an approved 301 redirect to `/articles/` in `site/public/_redirects`,
+and its row was removed from `migration/url-parity.json`. Counts and references to that post below describe
+the original migration baseline.
+
 The first Phase 2 pass is in the tree at `site/`; the plan below is still the acceptance contract, with these
 recorded deviations:
 
@@ -165,7 +170,7 @@ const posts = defineCollection({
     image: image().optional(),                    // ./cover.jpg, relative to the entry
     imageAlt: z.string().min(1).optional(),
   }).superRefine((data, ctx) => {
-    // The approved `—` on "Just Getting Started" is the only no-deity post; it is an update.
+    // A site update may omit deity; every other form requires one.
     if (data.form !== 'update' && data.deity.length === 0) {
       ctx.addIssue({ code: 'custom', path: ['deity'], message: `deity is required for form "${data.form}"` });
     }
@@ -292,8 +297,8 @@ The contract's source bodies are not the final HTML. A poem is one line per line
   `#0B0C12` — the same rules as `scripts/lib/media.mjs`.
 - `<Picture>` widths `[480, 768, 1200, 1600]`, formats `['avif', 'webp']`, `sizes` from the layout, `loading`
   eager + `fetchpriority="high"` only on the post hero; cards use lazy.
-- The two posts with no feature image (`just-getting-started`, blocked `kali-is-krishna-is-kali`) keep no cover
-  by default. The blocked post is not migrated until the author decides.
+- The blocked `kali-is-krishna-is-kali` keeps no cover by default and is not migrated until the author decides.
+  (`just-getting-started` also had no feature image; it was later removed and redirected to `/articles/`.)
 - The `/about/` feature image (`8e05…`, 1.93 MiB) and the index hero (`boo2.jpg`) also go through `<Image>`;
   they are not post covers but they are the heaviest non-post images.
 - Delete no file in Phase 2. The 16 unused images are an author decision, recorded in

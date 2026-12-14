@@ -8,10 +8,10 @@
   },
   "text_sha256_definition": "inner HTML of div.post-content; strip script/style; block tags and <br> become spaces; inline tags (strong/em/a/span/code) are removed without adding spaces; decode entities; collapse whitespace; preserve case",
   "counts": {
-    "urls": 39,
-    "status_200": 39,
-    "posts": 32,
-    "hashed_post_bodies": 32
+    "urls": 38,
+    "status_200": 38,
+    "posts": 31,
+    "hashed_post_bodies": 31
   },
   "urls": [
     {
@@ -363,16 +363,6 @@
       "status": 200,
       "text_sha256": "d229595d0081d929a91fc503453e68aa0c40819b2fc4517db40970a1b87d06b3",
       "text_chars": 332
-    },
-    {
-      "url": "/posts/just-getting-started/",
-      "source_file": "src/posts/just-getting-started.md",
-      "title": "Just Getting Started — Inside The Triangles",
-      "canonical": "https://insidethetriangles.com/posts/just-getting-started/",
-      "h1": "Just Getting Started",
-      "status": 200,
-      "text_sha256": "587502478d14535cb2f1d6b85a8feef54ab15f13d2d3459720bbf768dd994cb0",
-      "text_chars": 269
     },
     {
       "url": "/feed.xml",

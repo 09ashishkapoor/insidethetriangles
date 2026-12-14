@@ -12,8 +12,9 @@ A devotional writing project published at [insidethetriangles.com](https://insid
 ## New site — Astro 7
 
 The production site is **Astro 7 + Direction 2 (The Yantra)** in [`site/`](./site), live on Cloudflare Pages.
-All 32 existing URLs are preserved; the 32-row taxonomy is approved; the build, URL parity, a11y and links are
-green. GitHub `main` deploys the Pages production build (`site/`, `npm ci && npm run build:ci`, `dist`, Node 24).
+The migrated URLs are preserved; the removed welcome note redirects to `/articles/`; the taxonomy is approved;
+the build, URL parity, a11y and links are green. GitHub `main` deploys the Pages production build (`site/`,
+`npm ci && npm run build:ci`, `dist`, Node 24).
 See [`site/README.md`](./site/README.md) for the runbook.
 
 ```bash

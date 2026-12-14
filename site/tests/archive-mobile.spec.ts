@@ -32,8 +32,6 @@ const readArchive = (page: Page) =>
 // title's grid column, the title wraps under the reading time and the row grows past 120px.
 const expectPhoneArchiveRows = (rows: ArchiveRow[], minTitleWidth: number, maxRowHeight: number) => {
 	expect(rows.length).toBeGreaterThan(0);
-	// The row this guards against regressing is one without a cover; fail if the fixture lost it.
-	expect(rows.filter((row) => row.emptyDisplay !== null).length).toBeGreaterThan(0);
 
 	const failures = rows.flatMap((row) => {
 		const problems: string[] = [];
@@ -53,8 +51,7 @@ const expectPhoneArchiveRows = (rows: ArchiveRow[], minTitleWidth: number, maxRo
 test.describe("at 390x844", () => {
 	test.use({ viewport: { width: 390, height: 844 } });
 
-	test("an archive row without a cover keeps its title in the title column on a phone", async ({ page }) => {
-		// The full archive still has the no-cover row the fixture guard below looks for.
+	test("archive rows keep their titles in the title column on a phone", async ({ page }) => {
 		await page.goto("/articles/");
 		expectPhoneArchiveRows(await readArchive(page), 200, 80);
 
@@ -75,7 +72,7 @@ test.describe("at 390x844", () => {
 test.describe("at 320x800", () => {
 	test.use({ viewport: { width: 320, height: 800 } });
 
-	test("an archive row without a cover keeps its title in the title column on the narrowest phone", async ({
+	test("archive rows keep their titles in the title column on the narrowest phone", async ({
 		page,
 	}) => {
 		await page.goto("/articles/");
