@@ -29,4 +29,4 @@ Dharma’s drum his heartbeat makes.
 Fail or fall, he’ll lift you high,
 Make him guru, he’ll set you right.
 
-**Jai Canda Bhairava**
+**Jai Kanda Bhairava**

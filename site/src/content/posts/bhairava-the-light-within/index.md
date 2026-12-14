@@ -1,12 +1,12 @@
 ---
-title: Bhairava - The Light Within
+title: "Bhairava: The Light Within"
 slug: bhairava-the-light-within
 date: 2025-07-18T20:05:16.000Z
 form: poem
 deity: [bhairava]
 excerpt: Sun guides the way, / Darkness fades away. / Heart finds its flame / No chains can tame.
 image: ./cover.jpg
-imageAlt: Bhairava - The Light Within
+imageAlt: "Bhairava: The Light Within"
 ---
 
 Sun guides the way,

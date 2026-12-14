@@ -1,16 +1,16 @@
 ---
-title: "Maa Adya : the red pill"
+title: "Ma Adya: The Red Pill"
 slug: maa-adya-the-red-pill-2
 date: 2025-03-26T00:09:33.000Z
 form: poem
 deity: [adya]
-excerpt: Adya Ma's fiery gaze comes down / A transformative energy that knows no bound / She cuts through my ego's tangled threads
+excerpt: Adya Ma's fiery gaze comes down / A transformative energy that knows no bounds / She cuts through my ego's tangled threads
 image: ./cover.jpg
-imageAlt: "Maa Adya : the red pill"
+imageAlt: "Ma Adya: The Red Pill"
 ---
 
 Adya Ma's fiery gaze comes down
-A transformative energy that knows no bound
+A transformative energy that knows no bounds
 She cuts through my ego's tangled threads
 revealing thy true self, buried deep in unknown dread
 With each step, the haziness goes away

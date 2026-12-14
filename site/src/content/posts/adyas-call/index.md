@@ -19,7 +19,7 @@ The wounds of bloodlines left undone
 I break the chains your fathers bore,
 Yet fools still knock at temple doors.
 
-Praise not the Peethas;I designed their fall,
+Praise not the Peethas; I designed their fall,
 While you beg scraps, I birthed them all.
 Six sparks of Shiva lodged in Me,
 Burned to a son none else could see.
@@ -27,6 +27,6 @@ Burned to a son none else could see.
 Your grief? A thread I twist and tear,
 Your lust? My jasmine scents the air.
 Child, if shadows stalk your nights,
-Know; even ghosts kneel to My rites.
+Know: even ghosts kneel to My rites.
 
 Jai Ma Adya

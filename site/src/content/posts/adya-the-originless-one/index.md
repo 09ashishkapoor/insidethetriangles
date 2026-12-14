@@ -14,7 +14,7 @@ Where silence deepens beyond death,
 There rises a shadow clothed in night
 Adya Ma, primordial light.
 
-Before Brahma’s head fell to ground,
+Before Brahma’s head fell to the ground,
 Before mantras circled or drums made sound,
 You danced alone in timeless space
 The womb of cosmos, time and place.

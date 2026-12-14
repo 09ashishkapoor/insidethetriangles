@@ -10,14 +10,14 @@ imageAlt: "Adya Ma: The Primordial Mother"
 ---
 
 In silence before creation’s dawn,
-She sits,unseen, unknown, unborn;
+She sits, unseen, unknown, unborn;
 Beyond Devaloka’s veiled gaze,
 The origin none can trace or phrase.
 
 Adya, Mother of mothers, root of all
 From whom even Brahma and Vishnu fall;
 Maheshwara bows at Your sacred feet,
-O Adishakti, where all paths meet.
+O Adi Shakti, where all paths meet.
 
 You are Sati’s fire and Sita’s grace,
 The force that time cannot erase.
@@ -36,7 +36,7 @@ Only Rama met Your eyes.
 
 Silk or bark, wealth or woe
 Keep Her crowned through ebb and flow.
-O Maa Adya! Ancient One
+O Ma Adya! Ancient One
 Who births the moon and wakes the sun.
 
 All forms are Yours, Kali fierce and Tara kind;
@@ -46,7 +46,7 @@ With every breath we chant Your name.
 
 No mantra bounds You to our call;
 Only surrendered love enthralls.
-Maa Adya! Source of cosmic play:
+Ma Adya! Source of cosmic play:
 Guide this child upon Your way.
 
-Jai Maa Adya!
+Jai Ma Adya!
