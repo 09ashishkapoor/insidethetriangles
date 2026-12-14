@@ -327,26 +327,23 @@ footer .jai {
 }
 
 /* Below 421px the 54px reading-time column left the title 176px, so the longest titles wrapped to
-   five lines. Give the title the column and put the time under it; two lines is the row's budget. */
+   five lines. Give the title the column and put the time under it; a long title takes a third line,
+   and the row keeps the 80px budget by trimming its vertical padding, not its words. */
 @media (max-width: 420px) {
 	.archive a {
 		grid-template-columns: 30px minmax(0, 1fr);
-		row-gap: 2px;
+		padding: 4px 0;
+		row-gap: 0;
 	}
 	.archive .ti {
 		grid-column: 2;
 		grid-row: 1;
-		display: -webkit-box;
-		-webkit-box-orient: vertical;
-		-webkit-line-clamp: 2;
-		line-clamp: 2;
-		overflow: hidden;
 	}
 	.archive .rd {
 		grid-column: 2;
 		grid-row: 2;
 		font-size: 11px;
-		line-height: 1.3;
+		line-height: 1.1;
 	}
 }
 
