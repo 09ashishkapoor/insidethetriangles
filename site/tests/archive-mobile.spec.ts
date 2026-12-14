@@ -54,7 +54,8 @@ test.describe("at 390x844", () => {
 	test.use({ viewport: { width: 390, height: 844 } });
 
 	test("an archive row without a cover keeps its title in the title column on a phone", async ({ page }) => {
-		await page.goto("/");
+		// The full archive still has the no-cover row the fixture guard below looks for.
+		await page.goto("/articles/");
 		expectPhoneArchiveRows(await readArchive(page), 200, 80);
 
 		const [scrollWidth, innerWidth] = await page.evaluate(() => [
@@ -77,7 +78,7 @@ test.describe("at 320x800", () => {
 	test("an archive row without a cover keeps its title in the title column on the narrowest phone", async ({
 		page,
 	}) => {
-		await page.goto("/");
+		await page.goto("/articles/");
 		expectPhoneArchiveRows(await readArchive(page), 230, 100);
 
 		const [scrollWidth, innerWidth] = await page.evaluate(() => [
