@@ -251,7 +251,6 @@
 	color: var(--bone);
 }
 .archive .th-empty {
-	display: block;
 	background: var(--night-2);
 	border: 1px solid var(--gold-faint);
 }
