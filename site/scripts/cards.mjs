@@ -15,11 +15,19 @@ const POSTS = join(SITE, "src", "content", "posts");
 const OUT = join(SITE, "public", "images", "og");
 const vocabulary = JSON.parse(readFileSync(join(SITE, "content", "vocabulary.json"), "utf8"));
 const force = process.argv.includes("--force");
+// --only=<slug> draws one post's card. The daily release uses it so a fresh checkout does not
+// redraw every card whose mtime happens to be older than its post.
+const only = process.argv.find((arg) => arg.startsWith("--only="))?.slice("--only=".length);
 
 const posts = readdirSync(POSTS, { withFileTypes: true })
 	.filter((entry) => entry.isDirectory())
 	.map((entry) => join(POSTS, entry.name, "index.md"))
-	.filter((file) => existsSync(file));
+	.filter((file) => existsSync(file))
+	.filter((file) => !only || file.split(/[\\/]/).at(-2) === only);
+if (only && !posts.length) {
+	console.error(`✗ cards — no post named ${only}`);
+	process.exit(1);
+}
 
 let made = 0;
 let skipped = 0;

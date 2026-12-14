@@ -1,0 +1,80 @@
+name: Publish daily poem
+
+on:
+  schedule:
+    - cron: "30 0 * * *" # 06:00 Asia/Kolkata
+  workflow_dispatch:
+
+# Smallest permission that lets the job push the released post back to main.
+permissions:
+  contents: write
+
+# A scheduled run and a manual run must not release twice: the second waits, then the script's
+# same-day guard refuses it.
+concurrency:
+  group: publish-daily
+  cancel-in-progress: false
+
+jobs:
+  release:
+    name: Release one poem
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: site
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+        with:
+          ref: main
+          fetch-depth: 1
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: site/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      # Exit 2 is "already released today": a second run in one day is a no-op, not a failure.
+      - name: Release the next queued poem
+        id: release
+        run: |
+          set +e
+          node scripts/release-next.mjs
+          code=$?
+          set -e
+          echo "exit_code=$code" >> "$GITHUB_OUTPUT"
+          if [ "$code" -ne 0 ] && [ "$code" -ne 2 ]; then
+            exit "$code"
+          fi
+
+      # The Cloudflare Pages build runs build:ci, which does not draw cards; the committed card is
+      # what keeps the new post buildable and shareable.
+      - name: Draw its share card
+        id: card
+        if: steps.release.outputs.exit_code == '0'
+        run: |
+          slug=$(git ls-files --others --exclude-standard -- src/content/posts | cut -d/ -f4 | sort -u)
+          if [ -z "$slug" ]; then
+            echo "Nothing released today."
+            exit 0
+          fi
+          echo "slug=$slug" >> "$GITHUB_OUTPUT"
+          npx playwright install --with-deps chromium
+          node scripts/cards.mjs --only="$slug"
+
+      - name: Commit and push
+        if: steps.card.outputs.slug != ''
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "src/content/posts/${{ steps.card.outputs.slug }}" \
+                  "public/images/og/${{ steps.card.outputs.slug }}.jpg"
+          git commit -m "publish: ${{ steps.card.outputs.slug }}"
+          git push origin HEAD:main
