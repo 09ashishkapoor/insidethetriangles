@@ -13,7 +13,7 @@ jobs:
 
     defaults:
       run:
-        working-directory: site-11ty
+        working-directory: site
 
     steps:
       - name: Checkout
@@ -22,24 +22,25 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 24
           cache: npm
-          cache-dependency-path: site-11ty/package-lock.json
+          cache-dependency-path: site/package-lock.json
 
       - name: Install dependencies
         run: npm ci
 
-      - name: Install Playwright Chromium
-        run: npx playwright install chromium
+      # playwright.config.ts uses channel "chrome" on windows-latest, so install that channel.
+      - name: Install Playwright browser
+        run: npx playwright install chrome
 
-      - name: Run syntax checks
-        run: npm run validate:syntax
+      - name: Check Astro types and content
+        run: npm run check
 
       - name: Build static site
-        run: npm run build
+        run: npm run build:ci
 
       - name: Run browser validation
-        run: npm run validate:browser
+        run: npm test
 
       - name: Upload Playwright artifacts
         if: failure()
@@ -47,8 +48,8 @@ jobs:
         with:
           name: playwright-artifacts
           path: |
-            site-11ty/playwright-report
-            site-11ty/test-results
+            site/playwright-report
+            site/test-results
 
   link-check:
     name: Link check
@@ -61,19 +62,22 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 24
           cache: npm
-          cache-dependency-path: site-11ty/package-lock.json
+          cache-dependency-path: site/package-lock.json
 
       - name: Install site dependencies
-        working-directory: site-11ty
+        working-directory: site
         run: npm ci
 
       - name: Build static site
-        working-directory: site-11ty
-        run: npm run build
+        working-directory: site
+        run: npm run build:ci
 
-      - name: Check README and key entry pages
+      # Globs are expanded by the action's bash entrypoint, so every built page is checked
+      # without listing the 32 posts by hand. `--root-dir` resolves the site's `/...` links
+      # against the build output.
+      - name: Check README and built pages
         uses: lycheeverse/lychee-action@v2
         with:
           fail: true
@@ -83,9 +87,8 @@ jobs:
             --max-concurrency 4
             --retry-wait-time 5
             --max-retries 2
-            --exclude-mail
+            --root-dir site/dist
             README.md
-            site-11ty/_site/index.html
-            site-11ty/_site/about/index.html
-            site-11ty/_site/articles/index.html
-            site-11ty/_site/poems/index.html
+            site/dist/*.html
+            site/dist/*/index.html
+            site/dist/posts/*/index.html
