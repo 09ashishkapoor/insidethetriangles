@@ -5,6 +5,8 @@ date: 2026-11-16T12:00:00.000Z
 form: update
 deity: [adya]
 excerpt: "The archive has a new house: three triangles, a bindu, and every old door still opens. This is the thirty-third piece."
+image: ./cover.jpg
+imageAlt: "The yantra: three nested triangles and a bindu"
 ---
 
 The site has moved. Same writing, same doors, new house.

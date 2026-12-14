@@ -5,6 +5,8 @@ date: 2026-12-14T06:00:00.000Z
 form: short
 deity: [bhairava]
 excerpt: "A namavali is 108 names spoken in one breath. Here each name gets a poem of its own — in order, one a day, until the list runs out."
+image: ./cover.jpg
+imageAlt: "Kalabhairava, the 108 names"
 ---
 
 A namavali is a list of names chanted in sequence. The *ashtottara shata namavali* of Kalabhairava holds one hundred and eight of them, and they are not interchangeable: the order itself is the teaching. The earliest names establish that he is time, that time is his body, that everything which ages is being carried inside him. Only after that does the list dare to speak of the cremation ground, the dog at his heel, the poison held in the throat, the gold, the guardianship of a city.
