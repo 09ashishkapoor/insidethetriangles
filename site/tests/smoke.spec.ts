@@ -16,7 +16,8 @@ const postDirs = readdirSync(POSTS, { withFileTypes: true })
 const posts = postDirs.length + 1; // plus the named holding page, src/pages/posts/kali-is-krishna-is-kali.astro
 const poems = postDirs.filter((dir) => /^form:\s*poem\s*$/m.test(readFileSync(join(POSTS, dir, "index.md"), "utf8"))).length;
 // Only released names are content entries; the rest still sit in the queue.
-const series = postDirs.filter((dir) => /^kalabhairava-name-\d{3}-/.test(dir)).length;
+const seriesDirs = postDirs.filter((dir) => /^kalabhairava-name-\d{3}-/.test(dir)).sort();
+const series = seriesDirs.length;
 
 test("home presents the yantra, the archive and the four gates", async ({ page }) => {
 	await page.goto("/");
@@ -91,10 +92,68 @@ test("the 108-names hub lists every published name and links its feed", async ({
 	await expect(page.locator("[data-series-list] li")).toHaveCount(series);
 	await expect(page.locator("[data-series-progress]")).toHaveText(`${series} of 108 published`);
 	await expect(page.locator('a[href="/feed/108-names.xml"]').first()).toBeVisible();
+	await expect(page.locator('a[href="/poems/108-names/read/"]')).toHaveText(
+		"read the published names in one sitting",
+	);
 
 	const feed = await request.get("/feed/108-names.xml");
 	expect(feed.status()).toBe(200);
 	const xml = await feed.text();
 	expect(xml).toContain("Inside The Triangles — Kalabhairava, 108 names");
 	expect(xml.match(/<item>/g)?.length).toBe(series);
+});
+
+test("the reading edition lists every published name in order, links each post and is noindex", async ({
+	page,
+	request,
+}) => {
+	await page.goto("/poems/108-names/read/");
+	await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", "noindex, follow");
+	await expect(page.locator("[data-reader-intro]")).toContainText(`${series} of 108`);
+
+	const entries = page.locator("[data-series-entry]");
+	await expect(entries).toHaveCount(series);
+	const links = entries.locator("h2 a");
+	await expect(links).toHaveCount(series);
+	const hrefs = await links.evaluateAll((els) => els.map((el) => el.getAttribute("href") ?? ""));
+	expect(hrefs).toEqual(seriesDirs.map((dir) => `/posts/${dir}/`));
+	for (const href of hrefs) {
+		const response = await request.get(href, { failOnStatusCode: false });
+		expect(response.status(), href).toBe(200);
+	}
+	// Verse line breaks are preserved: each entry renders stanzas, not collapsed prose.
+	if (series > 0) {
+		await expect(entries.first().locator(".stanza")).not.toHaveCount(0);
+		expect(await entries.first().locator(".stanza").first().innerHTML()).toContain("<br");
+	}
+});
+
+test("a series poem shows the series navigator and a non-series page keeps next/prev", async ({ page }) => {
+	await page.goto("/posts/kalabhairava-name-001-kala-bhairava-devaya/");
+	const nav = page.locator("[data-series-nav]");
+	await expect(nav).toHaveCount(1);
+	await expect(nav).toContainText("Name 1 of 108");
+	await expect(nav.locator('a[href="/poems/108-names/"]')).toBeVisible();
+	await expect(page.locator(".next-prev")).toHaveCount(0);
+	await expect(nav.locator(".series-prev")).toHaveCount(0);
+	await expect(nav.locator('a[href=""]')).toHaveCount(0);
+
+	if (series > 1) {
+		const nextDir = seriesDirs[1];
+		const nextNo = Number(/^kalabhairava-name-(\d{3})-/.exec(nextDir)?.[1]);
+		const nextTitle =
+			/^title:\s*"(.+)"\s*$/m.exec(readFileSync(join(POSTS, nextDir, "index.md"), "utf8"))?.[1] ?? "";
+		const nextName = nextTitle.slice(nextTitle.lastIndexOf(":") + 1).trim();
+		const next = nav.locator(".series-next");
+		await expect(next).toHaveAttribute("href", `/posts/${nextDir}/`);
+		await expect(next).toHaveAttribute("aria-label", `Name ${nextNo}, ${nextName}`);
+		await expect(next).toHaveAccessibleName(`Name ${nextNo}, ${nextName}`);
+	} else {
+		await expect(nav.locator(".series-next")).toHaveCount(0);
+	}
+
+	await page.goto("/posts/the-serpents-heart/");
+	await expect(page.locator("[data-series-nav]")).toHaveCount(0);
+	await expect(page.locator(".next-prev")).toHaveCount(1);
+	await expect(page.locator(".next-prev a").first()).toBeVisible();
 });

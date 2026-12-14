@@ -3,7 +3,15 @@ import { render } from "astro:content";
 import Base from "./Base.astro";
 import type { Post } from "../lib/posts";
 import { minutes, slugOf } from "../lib/posts";
-import { isSeriesPost, seriesHub, seriesName } from "../lib/series";
+import {
+	getSeries,
+	isSeriesPost,
+	nameOf,
+	seriesHub,
+	seriesName,
+	seriesNumber,
+	seriesTotal,
+} from "../lib/series";
 import { deityName, site } from "../lib/site";
 import { readableDate } from "../lib/text";
 import { parseStotram, renderPoem, renderStotram } from "../lib/verse";
@@ -21,9 +29,18 @@ const stotram = isStotram ? parseStotram(body) : null;
 const { Content } = await render(post);
 const card = `/images/og/${slugOf(post)}.jpg`;
 const deities = post.data.deity.map(deityName).join(" · ");
-const collection = isSeriesPost(post)
+const isSeries = isSeriesPost(post);
+const collection = isSeries
 	? { name: seriesName, url: new URL(seriesHub, site.url).href }
 	: undefined;
+// Navigate the namavali, not the archive: name 14 sits between 13 and 15 by number even if
+// another post was published between them by date.
+const number = seriesNumber(post);
+const published = isSeries ? await getSeries() : [];
+const seriesIndex = isSeries ? published.findIndex((entry) => entry.number === number) : -1;
+const seriesPrev = seriesIndex > 0 ? published[seriesIndex - 1] : undefined;
+const seriesNext =
+	seriesIndex >= 0 && seriesIndex < published.length - 1 ? published[seriesIndex + 1] : undefined;
 ---
 <Base
 	title={`${post.data.title} — Inside The Triangles`}
@@ -92,15 +109,44 @@ const collection = isSeriesPost(post)
 			</div>
 		)}
 
-		{(prev || next) && (
-			<div class="next-prev">
-				{prev && (
-					<a href={`/posts/${slugOf(prev)}/`}><span class="dir">earlier</span><span class="ti">{prev.data.title}</span></a>
-				)}
-				{next && (
-					<a href={`/posts/${slugOf(next)}/`}><span class="dir">later</span><span class="ti">{next.data.title}</span></a>
-				)}
-			</div>
+		{isSeries ? (
+			<nav class="series-nav" aria-label={`${seriesName} navigation`} data-series-nav>
+				<p class="series-pos">Name {number} of {seriesTotal}</p>
+				<div class="series-steps">
+					{seriesPrev && (
+						<a
+							class="series-prev"
+							href={`/posts/${slugOf(seriesPrev.post)}/`}
+							aria-label={`Name ${seriesPrev.number}, ${nameOf(seriesPrev.post)}`}
+						>
+							<span class="dir">← Name {seriesPrev.number}</span>
+							<span class="ti">{nameOf(seriesPrev.post)}</span>
+						</a>
+					)}
+					{seriesNext && (
+						<a
+							class="series-next"
+							href={`/posts/${slugOf(seriesNext.post)}/`}
+							aria-label={`Name ${seriesNext.number}, ${nameOf(seriesNext.post)}`}
+						>
+							<span class="dir">Name {seriesNext.number} →</span>
+							<span class="ti">{nameOf(seriesNext.post)}</span>
+						</a>
+					)}
+				</div>
+				<p class="series-hub"><a href={seriesHub}>Back to all 108 names</a></p>
+			</nav>
+		) : (
+			(prev || next) && (
+				<div class="next-prev">
+					{prev && (
+						<a href={`/posts/${slugOf(prev)}/`}><span class="dir">earlier</span><span class="ti">{prev.data.title}</span></a>
+					)}
+					{next && (
+						<a href={`/posts/${slugOf(next)}/`}><span class="dir">later</span><span class="ti">{next.data.title}</span></a>
+					)}
+				</div>
+			)
 		)}
 	</article>
 </Base>
