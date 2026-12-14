@@ -13,9 +13,11 @@ interface Props {
 	ogImage?: string;
 	type?: "website" | "article";
 	date?: Date;
+	// A page that has no stable URL of its own (the 404 page) must not declare one.
+	indexable?: boolean;
 }
 
-const { title, description = site.description, image, ogImage, type = "website", date } = Astro.props;
+const { title, description = site.description, image, ogImage, type = "website", date, indexable = true } = Astro.props;
 const canonical = new URL(Astro.url.pathname, site.url).href;
 const pageDescription = seoDescription(description.replace(/ \/ /g, " "));
 const imageUrl = image ? new URL(image, site.url).href : undefined;
@@ -41,7 +43,7 @@ const graph: Record<string, unknown>[] = [
 	},
 ];
 
-if (type === "article") {
+if (indexable && type === "article") {
 	graph.push({
 		"@type": "BlogPosting",
 		"@id": `${canonical}#article`,
@@ -68,7 +70,7 @@ if (type === "article") {
 			{ "@type": "ListItem", position: 3, name: title, item: canonical },
 		],
 	});
-} else {
+} else if (indexable) {
 	graph.push({
 		"@type": "WebPage",
 		"@id": `${canonical}#webpage`,
@@ -88,7 +90,7 @@ if (type === "article") {
 		<meta name="theme-color" content="#0B0C12" />
 		<title>{title}</title>
 		<meta name="description" content={pageDescription} />
-		<link rel="canonical" href={canonical} />
+		{indexable && <link rel="canonical" href={canonical} />}
 		<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 		<link rel="alternate" type="application/rss+xml" title={site.name} href="/feed.xml" />
 		<link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -102,7 +104,7 @@ if (type === "article") {
 		<meta property="og:type" content={type} />
 		<meta property="og:title" content={title} />
 		<meta property="og:description" content={pageDescription} />
-		<meta property="og:url" content={canonical} />
+		{indexable && <meta property="og:url" content={canonical} />}
 		{shareUrl && <meta property="og:image" content={shareUrl} />}
 		{date && <meta property="article:published_time" content={date.toISOString()} />}
 		{date && <meta property="article:modified_time" content={date.toISOString()} />}

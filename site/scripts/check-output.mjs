@@ -15,7 +15,6 @@ const baseline = JSON.parse(readFileSync(join(SITE, "..", "migration", "url-pari
 const fileFor = (url) => {
 	const clean = url.replace(/^\/+|\/+$/g, "");
 	if (!clean) return join(DIST, "index.html");
-	if (clean === "404") return join(DIST, "404.html");
 	if (/\.[a-z0-9]+$/i.test(clean)) return join(DIST, clean);
 	return join(DIST, clean, "index.html");
 };
