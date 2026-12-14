@@ -308,6 +308,48 @@ footer .jai {
 	}
 }
 
+/* The wrapped nav is two rows. At its 13px vertical padding each link was 45px and the sticky bar
+   164px tall on an 844px phone. Keep both rows and the tap targets, cut the bar's own paddings. */
+@media (max-width: 860px) {
+	.bar-in {
+		padding-top: 5px;
+		padding-bottom: 5px;
+		gap: 4px;
+	}
+	nav.top {
+		padding-top: 3px;
+		padding-bottom: 3px;
+		row-gap: 0;
+	}
+	nav.top a {
+		padding: 8px 0;
+	}
+}
+
+/* Below 421px the 54px reading-time column left the title 176px, so the longest titles wrapped to
+   five lines. Give the title the column and put the time under it; two lines is the row's budget. */
+@media (max-width: 420px) {
+	.archive a {
+		grid-template-columns: 30px minmax(0, 1fr);
+		row-gap: 2px;
+	}
+	.archive .ti {
+		grid-column: 2;
+		grid-row: 1;
+		display: -webkit-box;
+		-webkit-box-orient: vertical;
+		-webkit-line-clamp: 2;
+		line-clamp: 2;
+		overflow: hidden;
+	}
+	.archive .rd {
+		grid-column: 2;
+		grid-row: 2;
+		font-size: 11px;
+		line-height: 1.3;
+	}
+}
+
 /* The series hub lists names, not thumbnails: number, the title over its excerpt, and the date. */
 .archive--names a {
 	grid-template-columns: 34px minmax(0, 1fr) 96px;
