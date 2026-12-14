@@ -389,3 +389,83 @@ footer .jai {
 		text-align: left;
 	}
 }
+
+/* The series navigator replaces the chronological next/prev on a 108-names poem. Same mono labels
+   and display names as .next-prev; the number is the namavali's, not the release date's. */
+.series-nav {
+	border-top: 1px solid var(--gold-dim);
+	margin-top: 40px;
+	padding-top: 14px;
+}
+.series-nav .series-pos {
+	font-family: var(--mono);
+	font-size: 12px;
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+	color: var(--gold);
+	margin-bottom: 12px;
+}
+.series-steps {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+}
+.series-steps a {
+	padding: 6px 20px 14px 0;
+}
+.series-steps .series-prev:has(+ .series-next) {
+	border-right: 1px solid rgba(196, 146, 43, 0.12);
+}
+.series-steps .series-next {
+	grid-column: 2;
+	text-align: right;
+	padding: 6px 0 14px 20px;
+	border-right: none;
+}
+.series-steps .dir {
+	font-family: var(--mono);
+	font-size: 12px;
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+	color: var(--gold);
+	display: block;
+	margin-bottom: 7px;
+}
+.series-steps .ti {
+	font-family: var(--display);
+	font-size: 20px;
+	line-height: 1.2;
+	color: var(--bone);
+}
+.series-steps a:hover .ti {
+	color: var(--gold);
+}
+.series-hub {
+	margin-top: 12px;
+	padding-top: 12px;
+	border-top: 1px solid rgba(196, 146, 43, 0.1);
+	font-family: var(--mono);
+	font-size: 12px;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+}
+.series-hub a {
+	color: var(--bone-2);
+}
+.series-hub a:hover {
+	color: var(--gold);
+}
+@media (max-width: 860px) {
+	.series-steps {
+		grid-template-columns: 1fr;
+	}
+	.series-steps a,
+	.series-steps .series-next {
+		grid-column: 1;
+		text-align: left;
+		padding: 10px 0;
+		border-right: none;
+	}
+	.series-steps .series-prev:has(+ .series-next) {
+		border-bottom: 1px solid rgba(196, 146, 43, 0.12);
+	}
+}

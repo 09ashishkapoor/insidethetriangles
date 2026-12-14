@@ -17,6 +17,13 @@ export const seriesNumber = (post: Post) => {
 
 export const isSeriesPost = (post: Post) => seriesNumber(post) !== null;
 
+// "Kalabhairava, Name 13: KalanemiGhne" -> "KalanemiGhne".
+export const nameOf = (post: Post) => {
+	const title = post.data.title;
+	const colon = title.lastIndexOf(":");
+	return (colon === -1 ? title : title.slice(colon + 1)).trim();
+};
+
 // Name order (1 → 108), not date order: the list is the namavali, not the archive.
 export const getSeries = async () =>
 	(await getPosts())

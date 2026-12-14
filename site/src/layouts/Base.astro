@@ -15,6 +15,8 @@ interface Props {
 	date?: Date;
 	// A page that has no stable URL of its own (the 404 page) must not declare one.
 	indexable?: boolean;
+	// Search-engine directives (e.g. "noindex, follow"); independent of canonical/og suppression.
+	robots?: string;
 	// Nodes appended to the page's one @graph, for pages that need more than WebPage (the series hub).
 	jsonLd?: Record<string, unknown>[];
 	// Set on an article that belongs to a collection, so its BlogPosting says which one.
@@ -29,6 +31,7 @@ const {
 	type = "website",
 	date,
 	indexable = true,
+	robots,
 	jsonLd,
 	partOf,
 } = Astro.props;
@@ -107,6 +110,7 @@ if (jsonLd?.length) graph.push(...jsonLd);
 		<meta name="theme-color" content="#0B0C12" />
 		<title>{title}</title>
 		<meta name="description" content={pageDescription} />
+		{robots && <meta name="robots" content={robots} />}
 		{indexable && <link rel="canonical" href={canonical} />}
 		<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
 		<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
