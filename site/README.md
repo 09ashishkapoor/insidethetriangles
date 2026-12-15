@@ -87,14 +87,19 @@ verse lines, at least four
 article. It copies `content/release-cover.jpg` (800×1347 JPEG) into the folder — identical bytes in every post,
 so git stores one blob — and prints one line. `--dry-run` prints what it would do and writes nothing.
 
-It refuses to release twice on the same Kolkata day (exit 2), fails on a malformed queue file or an occupied
+It refuses to release twice on the same Kolkata day (exit 2; both today and an existing post's `date` are read
+on the Asia/Kolkata calendar), fails on a malformed queue file or an occupied
 destination (exit 1, naming the file and the problem), and exits 0 when the queue is empty or exhausted.
 
 **Automation:** `.github/workflows/publish-daily.yml` runs at 00:30 UTC (06:00 Asia/Kolkata) and on manual
-dispatch. It runs the script, draws that post's OG card with `cards.mjs --only=<slug>`, commits both as
-`github-actions[bot]`, and pushes to `main` only when a post was released. An empty queue or a second run in
-one day makes no commit. The push is the publication: Cloudflare Pages rebuilds and Validation runs. The
-workflow needs only `contents: write` and uses the default `GITHUB_TOKEN`.
+dispatch. It also carries two backup ticks that day, 03:00 UTC (08:30 IST) and 06:30 UTC (12:00 IST), because
+GitHub's scheduler can delay or silently drop a tick, and one tick a day would lose the day. All three ticks
+land on the same Kolkata date: the first publishes, the others hit the same-day guard (exit 2) and do nothing.
+No tick runs before 00:30 UTC, which would still be the previous Kolkata day. The workflow runs the script, draws
+that post's OG card with `cards.mjs --only=<slug>`, commits both as `github-actions[bot]`, and pushes to `main`
+only when a post was released. An empty queue or a second run in one day makes no commit. The push is the
+publication: Cloudflare Pages rebuilds and Validation runs. The workflow needs only `contents: write` and uses
+the default `GITHUB_TOKEN`.
 
 **Publish the next one early, by hand:**
 
