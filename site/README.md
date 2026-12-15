@@ -101,10 +101,10 @@ only when a post was released. An empty queue or a second run in one day makes n
 publication: Cloudflare Pages rebuilds and Validation runs. The workflow needs only `contents: write` and uses
 the default `GITHUB_TOKEN`.
 
-GitHub's scheduler is not firing for this repository: on 2026-12-15 a temporary `*/5 * * * *` probe workflow on
-`main` produced zero runs across five ticks (03:20–03:40 UTC), and `publish-daily.yml` has only its manual
-`workflow_dispatch` run. Treat the cron ticks as non-functional; check and dispatch manually, or enable the Orca
-fallback below.
+GitHub's scheduler is not firing for this repository. On 2026-12-15 a temporary `*/5 * * * *` probe workflow on
+`main` (PRs #15 and #16) produced zero runs across five ticks (03:20–03:40 UTC), and `publish-daily.yml` has never
+had an `event=schedule` run. Until GitHub recovers, treat the three cron ticks as non-functional; they stay
+harmless because the same-day guard turns any tick after publication into a green no-op.
 
 **If a day publishes nothing:**
 
@@ -126,27 +126,22 @@ a green no-op. If the run fails, inspect it with
 failing, use the manual release commands above. If the run succeeded but the site did not update, check the
 Cloudflare Pages deployment for `main`.
 
-**Orca fallback (proposed, not yet created):** a daily Orca automation can dispatch the workflow without relying
-on GitHub's cron. The owner creates it once:
+**Orca fallback (enabled):** The daily automation **"Publish the daily Kalabhairava poem (fallback)"** (id
+`03efd29b-c55a-4398-a691-9ebdd6e48625`, bot `Blogbot`, enabled) was created on 2026-12-15 after the scheduler
+probe. It runs daily at 06:15 Asia/Kolkata (00:45 UTC) in a new conversation on the local Orca host as `Blogbot`;
+its result goes to Blogbot Home Chat. Each run:
 
-```bash
-orca automations create \
-  --name "Publish daily poem (Orca fallback)" \
-  --bot Blogbot \
-  --trigger daily --time 06:15 --timezone Asia/Kolkata \
-  --results-to chat \
-  --prompt "Dispatch the daily publish: gh workflow run publish-daily.yml -R 09ashishkapoor/insidethetriangles. This is the fallback for GitHub's broken scheduler; the workflow's same-day guard makes an extra dispatch a green no-op."
-```
+1. runs `gh workflow run publish-daily.yml -R 09ashishkapoor/insidethetriangles`,
+2. watches the resulting `workflow_dispatch` run,
+3. checks the head of `main` for a `publish:` commit, and
+4. curls the new post.
 
-It runs on the local Orca host as `Blogbot`, in that bot's folder, starting a new conversation each day at
-06:15 Asia/Kolkata (00:45 UTC); its run result goes to Blogbot's Home Chat (the default `chat` destination). The
-15-minute offset lets a recovered GitHub cron tick publish first, in which case the dispatch is a green no-op.
-The automation only queues a `workflow_dispatch`; GitHub Actions still runs `release-next.mjs`, draws the card,
-and pushes the commit to `main`, and the push still triggers Cloudflare Pages and Validation. It requires `gh`
-to be authenticated for `09ashishkapoor` on the Orca host. `orca automations trigger-options --bot blogbot` lists
-event triggers only; schedules are created with `--trigger` (the `daily` preset, `--time`, and `--timezone` are
-documented by `orca automations create --help`). If the automation is not created or misses a day, use the
-manual dispatch above.
+The workflow's same-day guard keeps a second dispatch a green no-op, so the three cron ticks and the fallback
+cannot double-publish. The automation only dispatches the workflow: GitHub Actions still runs `release-next.mjs`,
+draws the card, and pushes the `publish:` commit to `main`, and the push triggers Cloudflare Pages and
+Validation. On 2026-12-15 at 03:48 UTC the fallback was exercised by hand: run `49458009689` succeeded and
+committed `ad0f63fb` ("publish: kalabhairava-name-002-kala-kalaya") as `github-actions[bot]`; the post returned
+HTTP 200 about a minute after the run finished. If the automation misses a day, use the manual dispatch above.
 
 **Publish the next one early, by hand:**
 
