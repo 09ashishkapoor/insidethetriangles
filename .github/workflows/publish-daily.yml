@@ -2,7 +2,12 @@ name: Publish daily poem
 
 on:
   schedule:
-    - cron: "30 0 * * *" # 06:00 Asia/Kolkata
+    # Three ticks on the same Asia/Kolkata day: GitHub's scheduler can delay or drop a tick
+    # without warning. Once the day's poem is published, later ticks hit the script's
+    # same-day guard (exit 2) and do nothing, so the extras cannot double-publish.
+    - cron: "30 0 * * *" # 06:00 Asia/Kolkata — primary
+    - cron: "0 3 * * *" # 08:30 Asia/Kolkata — backup
+    - cron: "30 6 * * *" # 12:00 Asia/Kolkata — backup
   workflow_dispatch:
 
 # Smallest permission that lets the job push the released post back to main.

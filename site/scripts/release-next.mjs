@@ -18,13 +18,16 @@ const QUEUE = join(SITE, "content", "queue");
 const POSTS = join(SITE, "src", "content", "posts");
 const COVER = join(SITE, "content", "release-cover.jpg");
 const SOURCE = (slug) => `https://jaikhyapaparampara.com/articles/${slug}/`;
-// UTC noon on the Kolkata calendar day, so the date the site prints is the day it went live.
-const TODAY = new Intl.DateTimeFormat("en-CA", {
+// The Kolkata calendar date, so every tick in one UTC day maps to one release day.
+const KOLKATA_DATE = new Intl.DateTimeFormat("en-CA", {
 	timeZone: "Asia/Kolkata",
 	year: "numeric",
 	month: "2-digit",
 	day: "2-digit",
-}).format(new Date());
+});
+const kolkataDate = (value) => KOLKATA_DATE.format(value);
+// UTC noon on the Kolkata calendar day, so the date the site prints is the day it went live.
+const TODAY = kolkataDate(new Date());
 const RELEASED_AT = `${TODAY}T12:00:00.000Z`;
 const dryRun = process.argv.includes("--dry-run");
 
@@ -60,7 +63,7 @@ const releasedToday = () => {
 		if (!data.date) continue;
 		const date = new Date(data.date);
 		if (Number.isNaN(date.getTime())) continue;
-		if (date.toISOString().slice(0, 10) === TODAY) return entry.name;
+		if (kolkataDate(date) === TODAY) return entry.name;
 	}
 	return null;
 };
