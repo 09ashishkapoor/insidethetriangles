@@ -101,6 +101,53 @@ only when a post was released. An empty queue or a second run in one day makes n
 publication: Cloudflare Pages rebuilds and Validation runs. The workflow needs only `contents: write` and uses
 the default `GITHUB_TOKEN`.
 
+GitHub's scheduler is not firing for this repository: on 2026-12-15 a temporary `*/5 * * * *` probe workflow on
+`main` produced zero runs across five ticks (03:20–03:40 UTC), and `publish-daily.yml` has only its manual
+`workflow_dispatch` run. Treat the cron ticks as non-functional; check and dispatch manually, or enable the Orca
+fallback below.
+
+**If a day publishes nothing:**
+
+```bash
+gh run list --workflow publish-daily.yml -R 09ashishkapoor/insidethetriangles --limit 5
+gh run list -R 09ashishkapoor/insidethetriangles --limit 5
+```
+
+If there is no run for today, dispatch the workflow by hand:
+
+```bash
+gh workflow run publish-daily.yml -R 09ashishkapoor/insidethetriangles
+gh run list --workflow publish-daily.yml -R 09ashishkapoor/insidethetriangles --limit 3
+```
+
+The dispatch releases today's lowest-numbered queued poem; the workflow's same-day guard makes an extra dispatch
+a green no-op. If the run fails, inspect it with
+`gh run view <run-id> -R 09ashishkapoor/insidethetriangles --log-failed`. If Actions cannot dispatch or keeps
+failing, use the manual release commands above. If the run succeeded but the site did not update, check the
+Cloudflare Pages deployment for `main`.
+
+**Orca fallback (proposed, not yet created):** a daily Orca automation can dispatch the workflow without relying
+on GitHub's cron. The owner creates it once:
+
+```bash
+orca automations create \
+  --name "Publish daily poem (Orca fallback)" \
+  --bot Blogbot \
+  --trigger daily --time 06:15 --timezone Asia/Kolkata \
+  --results-to chat \
+  --prompt "Dispatch the daily publish: gh workflow run publish-daily.yml -R 09ashishkapoor/insidethetriangles. This is the fallback for GitHub's broken scheduler; the workflow's same-day guard makes an extra dispatch a green no-op."
+```
+
+It runs on the local Orca host as `Blogbot`, in that bot's folder, starting a new conversation each day at
+06:15 Asia/Kolkata (00:45 UTC); its run result goes to Blogbot's Home Chat (the default `chat` destination). The
+15-minute offset lets a recovered GitHub cron tick publish first, in which case the dispatch is a green no-op.
+The automation only queues a `workflow_dispatch`; GitHub Actions still runs `release-next.mjs`, draws the card,
+and pushes the commit to `main`, and the push still triggers Cloudflare Pages and Validation. It requires `gh`
+to be authenticated for `09ashishkapoor` on the Orca host. `orca automations trigger-options --bot blogbot` lists
+event triggers only; schedules are created with `--trigger` (the `daily` preset, `--time`, and `--timezone` are
+documented by `orca automations create --help`). If the automation is not created or misses a day, use the
+manual dispatch above.
+
 **Publish the next one early, by hand:**
 
 ```bash
