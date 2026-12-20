@@ -128,8 +128,8 @@ Cloudflare Pages deployment for `main`.
 
 **Orca fallback (enabled):** The daily automation **"Publish the daily Kalabhairava poem (fallback)"** (id
 `03efd29b-c55a-4398-a691-9ebdd6e48625`, bot `Blogbot`, enabled) was created on 2026-12-15 after the scheduler
-probe. It runs daily at 06:15 Asia/Kolkata (00:45 UTC) in a new conversation on the local Orca host as `Blogbot`;
-its result goes to Blogbot Home Chat. Each run:
+probe. It runs daily at 06:15 Asia/Kolkata (00:45 UTC) in Blogbot's Home Chat on the local Orca host as
+`Blogbot`, so its confirmation message appears there. Each run:
 
 1. runs `gh workflow run publish-daily.yml -R 09ashishkapoor/insidethetriangles`,
 2. watches the resulting `workflow_dispatch` run,
