@@ -1,0 +1,142 @@
+---
+import Base from "../layouts/Base.astro";
+import { slugOf } from "../lib/posts";
+import { getSeries, nameOf, type Series } from "../lib/series";
+import { renderPoem } from "../lib/verse";
+
+interface Props {
+	series: Series;
+}
+
+const { series } = Astro.props;
+const published = await getSeries(series);
+---
+<Base
+	title={`${series.name}, the published names — Inside The Triangles`}
+	description={`Every published poem in ${series.name}, in namavali order, in one sitting.`}
+	robots="noindex, follow"
+>
+	<article class="reader">
+		<header class="article-head">
+			<h1>{series.name}</h1>
+			<p class="stand">Every published name in namavali order, each poem whole, for reading in one sitting.</p>
+		</header>
+		<p class="reader-intro" data-reader-intro>
+			{published.length} of {series.total} names published so far; the rest arrive daily.
+		</p>
+		<div class="reader-names">
+			{published.map(({ number, post }) => (
+				<section class="reader-entry" data-series-entry data-number={number}>
+					<h2>
+						<a href={`/posts/${slugOf(post)}/`}>
+							<span class="no">Name {number}</span>
+							<span class="nm">{nameOf(post)}</span>
+						</a>
+					</h2>
+					<div class="reader-verse" set:html={renderPoem(post.body ?? "")} />
+				</section>
+			))}
+		</div>
+	</article>
+</Base>
+
+<style>
+	.reader {
+		max-width: 720px;
+	}
+	/* Old-style figures would set "108" as "ɪo8" at display size, as on the hub. */
+	.article-head h1 {
+		font-variant-numeric: lining-nums;
+	}
+	.reader-intro {
+		margin-top: 26px;
+		padding-top: 14px;
+		border-top: 1px solid var(--gold-dim);
+		font-family: var(--mono);
+		font-size: 12px;
+		letter-spacing: 0.12em;
+		text-transform: uppercase;
+		color: var(--ash);
+	}
+	.reader-names {
+		margin-top: 28px;
+	}
+	.reader-entry {
+		padding: 28px 0 14px;
+		border-top: 1px solid var(--gold-dim);
+	}
+	.reader-entry h2 {
+		font-family: var(--display);
+		font-weight: 400;
+		font-size: 24px;
+		line-height: 1.2;
+	}
+	.reader-entry h2 a {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		gap: 2px 14px;
+		color: var(--bone);
+	}
+	.reader-entry h2 .no {
+		font-family: var(--mono);
+		font-size: 12px;
+		letter-spacing: 0.14em;
+		text-transform: uppercase;
+		color: var(--gold);
+	}
+	.reader-entry h2 a:hover .nm {
+		color: var(--gold);
+	}
+	.reader-entry :global(.verse) {
+		padding-top: 14px;
+		max-width: 58ch;
+	}
+	.reader-entry :global(.verse .stanza) {
+		font-size: 21px;
+		line-height: 1.55;
+	}
+</style>
+
+<style is:global>
+	@media print {
+		html,
+		body {
+			background: #fff !important;
+			color: #000 !important;
+		}
+		.bar,
+		footer,
+		nav {
+			display: none !important;
+		}
+		.wrap,
+		.site-main {
+			max-width: none;
+			padding: 0;
+			margin: 0;
+		}
+		.reader,
+		.reader * {
+			color: #000 !important;
+			background: transparent !important;
+		}
+		.reader-intro,
+		.reader-entry h2 .no {
+			color: #333 !important;
+		}
+		.reader-entry {
+			border-top-color: #999 !important;
+			break-inside: avoid;
+			page-break-inside: avoid;
+		}
+		.reader-entry h2 a {
+			text-decoration: none;
+		}
+		.reader-entry .verse .stanza {
+			font-size: 15px;
+			line-height: 1.45;
+			margin-bottom: 1em;
+		}
+	}
+</style>

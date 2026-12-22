@@ -1,0 +1,87 @@
+---
+import Base from "../layouts/Base.astro";
+import { slugOf } from "../lib/posts";
+import { getSeries, type Series } from "../lib/series";
+import { site } from "../lib/site";
+import { shortDate } from "../lib/text";
+
+interface Props {
+	series: Series;
+	description: string;
+	stand: string;
+}
+
+const { series, description, stand } = Astro.props;
+const published = await getSeries(series);
+const hubUrl = new URL(series.hub, site.url).href;
+
+const jsonLd = [
+	{
+		"@type": "CollectionPage",
+		name: series.name,
+		url: hubUrl,
+		isPartOf: { "@id": `${site.url}/#website` },
+	},
+	{
+		"@type": "ItemList",
+		name: `${series.name}, published poems`,
+		numberOfItems: published.length,
+		itemListElement: published.map(({ post }, index) => ({
+			"@type": "ListItem",
+			position: index + 1,
+			url: new URL(`/posts/${slugOf(post)}/`, site.url).href,
+			name: post.data.title,
+		})),
+	},
+];
+---
+<Base
+	title={`${series.name}, a poem for each — Inside The Triangles`}
+	description={description}
+	jsonLd={jsonLd}
+>
+	<header class="article-head">
+		<h1>{series.name}</h1>
+		<p class="stand">{stand}</p>
+	</header>
+	<div class="prose">
+		<slot />
+		<p>
+			You can <a href={series.read}>read the published names in one sitting</a>.
+		</p>
+	</div>
+	<section class="sec">
+		<div class="sec-head">
+			<h2>the names</h2>
+			<span class="n" data-series-progress>{published.length} of {series.total} published</span>
+		</div>
+		{published.length < series.total && <p class="series-note">A new name arrives each morning.</p>}
+		<p class="see-all"><a href={series.feed}>subscribe to this series</a></p>
+		<ul class="archive archive--names" data-series-list>
+			{published.map(({ number, post }) => (
+				<li>
+					<a href={`/posts/${slugOf(post)}/`}>
+						<span class="no">{number}</span>
+						<span class="nm">
+							<span class="ti">{post.data.title}</span>
+							<span class="ex">{post.data.excerpt}</span>
+						</span>
+						<span class="dt">{shortDate(post.data.date)}</span>
+					</a>
+				</li>
+			))}
+		</ul>
+	</section>
+</Base>
+
+<style>
+	/* Old-style figures would set "108" as "ɪo8" at display size. */
+	.article-head h1 {
+		font-variant-numeric: lining-nums;
+	}
+	/* The lead sentence carries the accent rule; the two paragraphs continue its text column. */
+	.article-head + .prose {
+		margin-top: 18px;
+		padding-left: 19px;
+	}
+</style>

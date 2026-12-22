@@ -18,6 +18,7 @@ const poems = postDirs.filter((dir) => /^form:\s*poem\s*$/m.test(readFileSync(jo
 // Only released names are content entries; the rest still sit in the queue.
 const seriesDirs = postDirs.filter((dir) => /^kalabhairava-name-\d{3}-/.test(dir)).sort();
 const series = seriesDirs.length;
+const batukaDirs = postDirs.filter((dir) => /^batuka-bhairava-name-\d{3}-/.test(dir)).sort();
 
 test("home presents the yantra, the archive and the four gates", async ({ page }) => {
 	await page.goto("/");
@@ -76,7 +77,7 @@ test("feed, sitemap and llms.txt keep their contracts", async ({ request }) => {
 
 	const sitemap = await request.get("/sitemap.xml");
 	expect(sitemap.status()).toBe(200);
-	expect((await sitemap.text()).match(/<loc>/g)?.length).toBe(5 + posts);
+	expect((await sitemap.text()).match(/<loc>/g)?.length).toBe(6 + posts); // home, about, poems, articles and the two series hubs
 
 	const llms = await request.get("/llms.txt");
 	expect(llms.status()).toBe(200);
@@ -101,6 +102,28 @@ test("the 108-names hub lists every published name and links its feed", async ({
 	const xml = await feed.text();
 	expect(xml).toContain("Inside The Triangles — Kalabhairava, 108 names");
 	expect(xml.match(/<item>/g)?.length).toBe(series);
+});
+
+test("the Batuka Bhairava hub and feed list only released names, from zero", async ({ page, request }) => {
+	await page.goto("/poems/batuka-bhairava-names/");
+	await expect(page.locator("h1").first()).toHaveText("The 108 Names of Batuka Bhairava");
+	await expect(page.locator("[data-series-list] li")).toHaveCount(batukaDirs.length);
+	await expect(page.locator("[data-series-progress]")).toHaveText(`${batukaDirs.length} of 108 published`);
+	await expect(page.locator('a[href="/feed/batuka-bhairava-names.xml"]').first()).toBeVisible();
+	await expect(page.locator('a[href="/poems/batuka-bhairava-names/read/"]')).toHaveText(
+		"read the published names in one sitting",
+	);
+
+	const feed = await request.get("/feed/batuka-bhairava-names.xml");
+	expect(feed.status()).toBe(200);
+	const xml = await feed.text();
+	expect(xml).toContain("Inside The Triangles — Batuka Bhairava, 108 names");
+	expect(xml.match(/<item>/g)?.length ?? 0).toBe(batukaDirs.length);
+
+	const reader = await request.get("/poems/batuka-bhairava-names/read/");
+	expect(reader.status()).toBe(200);
+	const sitemap = await (await request.get("/sitemap.xml")).text();
+	expect(sitemap).toContain("/poems/batuka-bhairava-names/");
 });
 
 test("the reading edition lists every published name in order, links each post and is noindex", async ({

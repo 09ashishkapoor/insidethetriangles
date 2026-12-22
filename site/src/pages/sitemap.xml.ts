@@ -1,23 +1,26 @@
 import type { APIRoute } from "astro";
 import { getPosts, slugOf } from "../lib/posts";
-import { isSeriesPost, seriesHub } from "../lib/series";
+import { allSeries, seriesOfPost } from "../lib/series";
 import { site } from "../lib/site";
 
 export const GET: APIRoute = async () => {
 	const posts = await getPosts();
-	// Posts arrive newest first, so the first series post carries the hub's latest date.
-	const newestSeries = posts.find(isSeriesPost);
+	// Posts arrive newest first, so the first post of a series carries its hub's latest date.
+	const hubs = allSeries.map((series) => {
+		const newest = posts.find((post) => seriesOfPost(post)?.series.key === series.key);
+		return {
+			loc: series.hub,
+			changefreq: "weekly",
+			priority: "0.8",
+			lastmod: newest ? newest.data.date.toISOString().slice(0, 10) : null,
+		};
+	});
 	const entries = [
 		{ loc: "/", changefreq: "daily", priority: "1.0", lastmod: null },
 		{ loc: "/about/", changefreq: "monthly", priority: "0.7", lastmod: null },
 		{ loc: "/poems/", changefreq: "weekly", priority: "0.8", lastmod: null },
 		{ loc: "/articles/", changefreq: "weekly", priority: "0.8", lastmod: null },
-		{
-			loc: seriesHub,
-			changefreq: "weekly",
-			priority: "0.8",
-			lastmod: newestSeries ? newestSeries.data.date.toISOString().slice(0, 10) : null,
-		},
+		...hubs,
 		...posts.map((post) => ({
 			loc: `/posts/${slugOf(post)}/`,
 			changefreq: "monthly",
@@ -32,7 +35,7 @@ export const GET: APIRoute = async () => {
 		},
 	].sort((a, b) => {
 		// Keep the page entries first in their fixed order, then the posts newest first.
-		const pageOrder = ["/", "/about/", "/poems/", "/articles/", seriesHub];
+		const pageOrder = ["/", "/about/", "/poems/", "/articles/", ...allSeries.map((series) => series.hub)];
 		const ai = pageOrder.indexOf(a.loc);
 		const bi = pageOrder.indexOf(b.loc);
 		if (ai !== -1 || bi !== -1) return (ai === -1 ? 99 : ai) - (bi === -1 ? 99 : bi);

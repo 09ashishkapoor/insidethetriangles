@@ -13,6 +13,25 @@
     "stotram": { "name": "Stotram", "tag": "long articles" },
     "update": { "name": "Update", "tag": "updates" }
   },
+  "series": {
+    "$comment": "Daily-release series. Each one is a queue directory under content/, released in this order by scripts/release-next.mjs: the second series starts only when the first has nothing left. The slugPrefix of a released post is what makes it part of its series on the site.",
+    "kalabhairava": {
+      "name": "The 108 Names of Kalabhairava",
+      "total": 108,
+      "slugPrefix": "kalabhairava-name-",
+      "queue": "queue",
+      "hub": "/poems/108-names/",
+      "feed": "/feed/108-names.xml"
+    },
+    "batuka-bhairava": {
+      "name": "The 108 Names of Batuka Bhairava",
+      "total": 108,
+      "slugPrefix": "batuka-bhairava-name-",
+      "queue": "queue-batuka",
+      "hub": "/poems/batuka-bhairava-names/",
+      "feed": "/feed/batuka-bhairava-names.xml"
+    }
+  },
   "limits": {
     "titleMin": 4,
     "titleMax": 90,

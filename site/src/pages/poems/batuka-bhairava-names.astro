@@ -1,0 +1,21 @@
+---
+import SeriesHub from "../../components/SeriesHub.astro";
+import { getSeriesDef } from "../../lib/series";
+
+const series = getSeriesDef("batuka-bhairava");
+---
+<SeriesHub
+	series={series}
+	description="A poem for each of the 108 names of Batuka Bhairava, released one name a day through the namavali."
+	stand="The 108 names of Batuka Bhairava are a namavali, a litany that names him a hundred and eight times."
+>
+	<p>
+		This series answers the namavali one name at a time: a short poem for each name, taken in order, with the
+		meaning of the name set under it, a new one each morning. It follows the series on Kalabhairava, and begins
+		the day after its last name.
+	</p>
+	<p>
+		The names and their meanings are published by the sister site, Jai Khyapa Parampara:
+		<a href="https://jaikhyapaparampara.com/">jaikhyapaparampara.com</a>.
+	</p>
+</SeriesHub>

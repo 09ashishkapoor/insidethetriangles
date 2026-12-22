@@ -1,91 +1,22 @@
 ---
-import Base from "../../layouts/Base.astro";
-import { slugOf } from "../../lib/posts";
-import { getSeries, seriesFeed, seriesHub, seriesName, seriesTotal } from "../../lib/series";
-import { site } from "../../lib/site";
-import { shortDate } from "../../lib/text";
+import SeriesHub from "../../components/SeriesHub.astro";
+import { getSeriesDef } from "../../lib/series";
 
-const published = await getSeries();
-const hubUrl = new URL(seriesHub, site.url).href;
-
-const jsonLd = [
-	{
-		"@type": "CollectionPage",
-		name: seriesName,
-		url: hubUrl,
-		isPartOf: { "@id": `${site.url}/#website` },
-	},
-	{
-		"@type": "ItemList",
-		name: `${seriesName}, published poems`,
-		numberOfItems: published.length,
-		itemListElement: published.map(({ post }, index) => ({
-			"@type": "ListItem",
-			position: index + 1,
-			url: new URL(`/posts/${slugOf(post)}/`, site.url).href,
-			name: post.data.title,
-		})),
-	},
-];
+const series = getSeriesDef("kalabhairava");
 ---
-<Base
-	title={`${seriesName}, a poem for each — Inside The Triangles`}
+<SeriesHub
+	series={series}
 	description="A poem for each of the 108 names of Kalabhairava, released one name a day through the namavali."
-	jsonLd={jsonLd}
+	stand="The 108 names of Kalabhairava are a namavali, a litany that names him a hundred and eight times."
 >
-	<header class="article-head">
-		<h1>{seriesName}</h1>
-		<p class="stand">
-			The 108 names of Kalabhairava are a namavali, a litany that names him a hundred and eight times.
-		</p>
-	</header>
-	<div class="prose">
-		<p>
-			This series answers the namavali one name at a time: a short poem for each name, taken in order, a new
-			one each morning.
-		</p>
-		<p>
-			The meanings behind the names, and the full list in one place, are kept on the sister site:
-			<a href="https://jaikhyapaparampara.com/articles/kalabhairava-108-names-one-line-meanings/"
-				>Kalabhairava's 108 names with one-line meanings</a
-			>.
-		</p>
-		<p>
-			You can <a href="/poems/108-names/read/">read the published names in one sitting</a>.
-		</p>
-	</div>
-	<section class="sec">
-		<div class="sec-head">
-			<h2>the names</h2>
-			<span class="n" data-series-progress>{published.length} of {seriesTotal} published</span>
-		</div>
-		{published.length < seriesTotal && <p class="series-note">A new name arrives each morning.</p>}
-		<p class="see-all"><a href={seriesFeed}>subscribe to this series</a></p>
-		<ul class="archive archive--names" data-series-list>
-			{published.map(({ number, post }) => (
-				<li>
-					<a href={`/posts/${slugOf(post)}/`}>
-						<span class="no">{number}</span>
-						<span class="nm">
-							<span class="ti">{post.data.title}</span>
-							<span class="ex">{post.data.excerpt}</span>
-						</span>
-						<span class="dt">{shortDate(post.data.date)}</span>
-					</a>
-				</li>
-			))}
-		</ul>
-	</section>
-</Base>
-
-<style>
-	/* Old-style figures would set "108" as "ɪo8" at display size. */
-	.article-head h1 {
-		font-variant-numeric: lining-nums;
-	}
-	/* The lead sentence carries the accent rule; the two paragraphs continue its text column. */
-	.article-head + .prose {
-		margin-top: 18px;
-		padding-left: 19px;
-	}
-</style>
+	<p>
+		This series answers the namavali one name at a time: a short poem for each name, taken in order, a new
+		one each morning.
+	</p>
+	<p>
+		The meanings behind the names, and the full list in one place, are kept on the sister site:
+		<a href="https://jaikhyapaparampara.com/articles/kalabhairava-108-names-one-line-meanings/"
+			>Kalabhairava's 108 names with one-line meanings</a
+		>.
+	</p>
+</SeriesHub>

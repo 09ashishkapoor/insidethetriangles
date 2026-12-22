@@ -34,9 +34,12 @@ const items = [...feed.matchAll(/<item>/g)].length;
 const allPosts = readdirSync(join(DIST, "posts"), { withFileTypes: true })
 	.filter((entry) => entry.isDirectory())
 	.map((entry) => entry.name);
-const expectedLocs = 5 + allPosts.length;
+// Home, about, poems and articles, plus one hub per series (content/vocabulary.json).
+const vocabulary = JSON.parse(readFileSync(join(SITE, "content", "vocabulary.json"), "utf8"));
+const hubs = Object.keys(vocabulary.series).filter((key) => !key.startsWith("$")).length;
+const expectedLocs = 4 + hubs + allPosts.length;
 if (locs !== expectedLocs) {
-	console.error(`✗ sitemap has ${locs} <loc>; expected ${expectedLocs} (5 pages + ${allPosts.length} posts)`);
+	console.error(`✗ sitemap has ${locs} <loc>; expected ${expectedLocs} (${4 + hubs} pages + ${allPosts.length} posts)`);
 	process.exit(1);
 }
 if (items !== 20) {
