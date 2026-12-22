@@ -66,7 +66,17 @@ launches a browser. `npm run build` runs it before Astro; `npm run build:fast` d
 
 `node scripts/favicons.mjs` regenerates the icon set from `public/favicon.svg`.
 
-## Daily release (the Kalabhairava 108 names)
+## Daily release (the 108-name series)
+
+Two series are queued, drained strictly in this order: the Kalabhairava 108 names (`content/queue/`), then the
+Batuka Bhairava 108 names (`content/queue-batuka/`). Both are declared in `content/vocabulary.json` under
+`series` (name, total, slug prefix, queue folder, hub, feed); the key order there is the release order.
+`release-next.mjs` picks the lowest-numbered unreleased file of the first series that has any left, so
+Kalabhairava runs untouched until name 108 is out and Batuka Bhairava starts on the next daily run, with no gap
+and no double publish (the same-day guard below covers both series). `npm run check` runs
+`scripts/test-release-handover.mjs`, which proves this in a scratch copy: mid-series, last name, handover,
+a hole in the first series, both exhausted, and the same-day guard on the handover day. The Kalabhairava
+details follow; the Batuka Bhairava differences are in [Batuka Bhairava queue](#batuka-bhairava-queue).
 
 Queued poems live in `content/queue/<slug>.md`, one file per name, where `<slug>` is the sister site's
 article slug (`kalabhairava-name-001-kala-bhairava-devaya.md` → `https://jaikhyapaparampara.com/articles/<slug>/`).
@@ -90,6 +100,30 @@ so git stores one blob — and prints one line. `--dry-run` prints what it would
 It refuses to release twice on the same Kolkata day (exit 2; both today and an existing post's `date` are read
 on the Asia/Kolkata calendar), fails on a malformed queue file or an occupied
 destination (exit 1, naming the file and the problem), and exits 0 when the queue is empty or exhausted.
+
+### Batuka Bhairava queue
+
+`content/queue-batuka/batuka-bhairava-name-NNN-<ascii-slug>.md`, 108 files generated from the poems source (the
+poem text is exactly the source's; trailing spaces are dropped). There is no per-name article on the sister
+site, so the file has no article slug to link. Front matter adds one field, `meaning`:
+
+```markdown
+---
+title: "Batuka Bhairava, Name 1: Bhairavāya"
+name: "Bhairavāya"
+excerpt: "40–200 characters (the poem on one line)."
+meaning: "The one who is terrifying and who destroys fear."
+---
+verse lines, at least four
+```
+
+A released post is: the poem, then `*Meaning: <meaning>*`, then one attribution line linking
+`https://jaikhyapaparampara.com/`. Everything else is the same as Kalabhairava: `form: poem`, `deity: [bhairava]`,
+the shared cover, an OG card drawn by the workflow. The series has its own hub at `/poems/batuka-bhairava-names/`
+("N of 108 published"), reading edition under `read/`, and feed `/feed/batuka-bhairava-names.xml`; the
+Kalabhairava URLs are unchanged. Posts are matched to a series by slug prefix (`src/lib/series.ts`), so each gets
+its own "Name N of 108" navigator. `validate-content.mjs` checks both queues (108 contiguous files, title shape,
+excerpt length, poem length, `meaning` for Batuka, no em dashes in the Batuka queue).
 
 **Automation:** `.github/workflows/publish-daily.yml` runs at 00:30 UTC (06:00 Asia/Kolkata) and on manual
 dispatch. It also carries two backup ticks that day, 03:00 UTC (08:30 IST) and 06:30 UTC (12:00 IST), because

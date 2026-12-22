@@ -3,15 +3,7 @@ import { render } from "astro:content";
 import Base from "./Base.astro";
 import type { Post } from "../lib/posts";
 import { minutes, slugOf } from "../lib/posts";
-import {
-	getSeries,
-	isSeriesPost,
-	nameOf,
-	seriesHub,
-	seriesName,
-	seriesNumber,
-	seriesTotal,
-} from "../lib/series";
+import { getSeries, nameOf, seriesOfPost } from "../lib/series";
 import { deityName, site } from "../lib/site";
 import { readableDate } from "../lib/text";
 import { parseStotram, renderPoem, renderStotram } from "../lib/verse";
@@ -29,14 +21,14 @@ const stotram = isStotram ? parseStotram(body) : null;
 const { Content } = await render(post);
 const card = `/images/og/${slugOf(post)}.jpg`;
 const deities = post.data.deity.map(deityName).join(" · ");
-const isSeries = isSeriesPost(post);
-const collection = isSeries
-	? { name: seriesName, url: new URL(seriesHub, site.url).href }
-	: undefined;
+const membership = seriesOfPost(post);
+const isSeries = membership !== undefined;
+const series = membership?.series;
+const collection = series ? { name: series.name, url: new URL(series.hub, site.url).href } : undefined;
 // Navigate the namavali, not the archive: name 14 sits between 13 and 15 by number even if
 // another post was published between them by date.
-const number = seriesNumber(post);
-const published = isSeries ? await getSeries() : [];
+const number = membership?.number;
+const published = series ? await getSeries(series) : [];
 const seriesIndex = isSeries ? published.findIndex((entry) => entry.number === number) : -1;
 const seriesPrev = seriesIndex > 0 ? published[seriesIndex - 1] : undefined;
 const seriesNext =
@@ -109,9 +101,9 @@ const seriesNext =
 			</div>
 		)}
 
-		{isSeries ? (
-			<nav class="series-nav" aria-label={`${seriesName} navigation`} data-series-nav>
-				<p class="series-pos">Name {number} of {seriesTotal}</p>
+		{series ? (
+			<nav class="series-nav" aria-label={`${series.name} navigation`} data-series-nav>
+				<p class="series-pos">Name {number} of {series.total}</p>
 				<div class="series-steps">
 					{seriesPrev && (
 						<a
@@ -134,7 +126,7 @@ const seriesNext =
 						</a>
 					)}
 				</div>
-				<p class="series-hub"><a href={seriesHub}>Back to all 108 names</a></p>
+				<p class="series-hub"><a href={series.hub}>Back to all {series.total} names</a></p>
 			</nav>
 		) : (
 			(prev || next) && (

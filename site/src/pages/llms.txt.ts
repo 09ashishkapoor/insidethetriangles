@@ -1,7 +1,7 @@
 import type { APIRoute } from "astro";
 import { holdingEntry, newestFirst, postEntry } from "../lib/feed";
 import { getPosts } from "../lib/posts";
-import { seriesFeed, seriesHub, seriesName } from "../lib/series";
+import { allSeries } from "../lib/series";
 import { site } from "../lib/site";
 
 const url = (path: string) => new URL(path, site.url).href;
@@ -15,6 +15,19 @@ export const GET: APIRoute = async () => {
 		)
 		.join("\n");
 
+	const keyPages = allSeries
+		.flatMap((series) => [
+			`- [${series.name}](${url(series.hub)}): One poem for each of the ${series.total} names, a name each morning.`,
+			`- [${series.name} Feed](${url(series.feed)}): RSS feed for this series.`,
+		])
+		.join("\n");
+	const seriesPages = allSeries
+		.flatMap((series) => [
+			`- [${series.name}](${url(series.hub)}): A poem for each of the ${series.total} names, released in order, one name a day.`,
+			`- [${series.name} Feed](${url(series.feed)}): RSS for this series alone.`,
+		])
+		.join("\n");
+
 	const body = `# Inside The Triangles
 
 > Inside The Triangles is a devotional blog by Ashish Kapoor, writing as KaliPutra_AshishKapoor, with poems, stories, stotram commentary, and spiritual reflections on Ma Adya Mahakali, Kali, Bhairava, Kalabhairava, and sacred creativity.
@@ -25,8 +38,7 @@ export const GET: APIRoute = async () => {
 - [About](${url("/about/")}): Author, intent, and AI-assisted creative process.
 - [Poems](${url("/poems/")}): Devotional verses and poetic offerings.
 - [Articles](${url("/articles/")}): Essays, reflections, translations, and commentary.
-- [${seriesName}](${url(seriesHub)}): One poem for each of the 108 names, a name each morning.
-- [108 Names Feed](${url(seriesFeed)}): RSS feed for the 108-names series.
+${keyPages}
 - [Sitemap](${url("/sitemap.xml")}): Current crawlable URL list.
 - [RSS Feed](${url("/feed.xml")}): Latest posts feed.
 
@@ -36,8 +48,7 @@ ${articles}
 
 ## Series
 
-- [${seriesName}](${url(seriesHub)}): A poem for each of the 108 names of Kalabhairava, released in order, one name a day.
-- [108 Names Feed](${url(seriesFeed)}): RSS for the 108-names series alone.
+${seriesPages}
 
 ## Source Notes
 
